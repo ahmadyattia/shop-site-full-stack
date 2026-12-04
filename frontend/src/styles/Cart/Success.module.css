@@ -13,7 +13,8 @@
   flex-direction: column;
   width: max-content;
   height: max-content;
-  background-color: white;
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
   padding: 5rem;
   font-family: var(--primary-font);
   border-radius: 1rem;

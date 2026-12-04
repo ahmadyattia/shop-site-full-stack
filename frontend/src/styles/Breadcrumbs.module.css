@@ -1,6 +1,6 @@
 #breadcrumbs {
   font-family: "urbanist", sans-serif;
-  color: white;
+  color: var(--text-main);
   margin: 1rem 2rem;
   padding: 0;
   display: flex;
@@ -9,7 +9,7 @@
 }
 
 .breadcrumbLinks {
-  color: white;
+  color: var(--text-main);
   font-weight: 700;
   text-decoration: none;
 }

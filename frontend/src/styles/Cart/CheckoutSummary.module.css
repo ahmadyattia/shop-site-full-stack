@@ -11,14 +11,14 @@
 
 #checkoutSummary {
   width: 100%;
-  border: 0.1rem solid rgb(92, 92, 92);
+  border: 0.1rem solid lightgray;
   border-radius: 1rem;
   padding: 1rem;
   font-family: var(--primary-font);
 }
 
 #promoCodeBox h3 {
-  color: white;
+  color: var(--text-main);
   margin: 0 0 1rem 0;
 }
 
@@ -31,9 +31,9 @@
   border-radius: 10rem;
   padding: 1rem;
   background-color: rgba(0, 0, 0, 0);
-  border: 0.1rem solid rgb(92, 92, 92);
+  border: 0.1rem solid lightgray;
   font-family: var(--primary-font);
-  color: white;
+  color: var(--text-main);
   font-size: 1rem;
 }
 
@@ -65,11 +65,11 @@
 #checkoutSummary hr {
   margin: 1.5rem 0;
   border: 0;
-  border-top: 0.1rem solid rgb(92, 92, 92);
+  border-top: 0.1rem solid lightgray;
 }
 
 #subtotalBox {
-  color: grey;
+  color: var(--text-main);
   display: flex;
   justify-content: space-between;
   margin-bottom: 1rem;
@@ -82,7 +82,7 @@
 
 #discountBox,
 #shippingBox {
-  color: grey;
+  color: var(--text-main);
   display: flex;
   justify-content: space-between;
   margin-bottom: 1rem;
@@ -95,7 +95,7 @@
 }
 
 #totalBox {
-  color: white;
+  color: var(--text-main);
   font-weight: bold;
   display: flex;
   justify-content: space-between;

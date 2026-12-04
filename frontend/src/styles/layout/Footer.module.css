@@ -1,6 +1,6 @@
 .main {
-  border-top: 1px solid gray;
-  background-color: black;
+  border-top: 1px solid lightgray;
+  background-color: var(--bg-main);
   font-family: var(--primary-font);
   padding: 4rem 2rem;
 }
@@ -12,13 +12,14 @@
 
 .grid ul {
   list-style-type: none;
-  color: white;
+  color: var(--text-main);
   padding: 0;
 }
 
 /* lists' headers */
 .grid ul > :first-child {
-  color: blue;
+  color: var(--text-main);
+  font-weight: 800;
   margin-bottom: 1rem;
 }
 

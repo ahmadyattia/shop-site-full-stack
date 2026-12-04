@@ -4,8 +4,9 @@
 
 .name {
   width: 100%;
-  background-color: white;
-  color: black;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  border: 1px solid var(--text-main);
   font-size: 1.5rem;
   font-family: "urbanist", sans-serif;
   padding: 2rem;

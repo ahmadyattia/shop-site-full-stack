@@ -4,9 +4,9 @@
 
 .cartItem {
   display: flex;
-  border: 0.1rem solid rgb(92, 92, 92);
+  border: 0.1rem solid lightgray;
   padding: 0.5rem;
-  color: white;
+  color: var(--text-main);
   border-radius: 1rem;
   display: flex;
   align-items: center;

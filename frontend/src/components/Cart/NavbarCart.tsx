@@ -4,10 +4,13 @@ import CartDropdown from "@/components/Cart/CartDropdown";
 import CartCount from "./CartCount";
 import useClickOutside from "@/hooks/useClickOutside";
 import cartIcon from "@/assets/images/icons/shopping_cart.svg";
+import darkCartIcon from "@/assets/images/icons/shopping_cart_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
+import { useTheme } from "@/context/ThemeContext";
 
 const NavbarCart = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
 
   // close dropdown when clicking outside
   useClickOutside(setIsOpen, dropdownRef);
@@ -22,7 +25,7 @@ const NavbarCart = () => {
       <img
         onClick={handleIconClick}
         id={styles.cartIcon}
-        src={cartIcon}
+        src={theme === "light" ? darkCartIcon : cartIcon}
         alt="Cart"
         title="Cart"
       />

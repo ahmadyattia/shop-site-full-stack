@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-right: 0.1rem solid rgb(92, 92, 92);
+  border-right: 0.1rem solid lightgray;
   padding-right: 2rem;
   min-height: calc(
     100vh - (4.5rem + 4rem)
@@ -35,7 +35,7 @@
 }
 
 #main form h2 {
-  color: white;
+  color: var(--text-main);
   margin: 1.5rem 0;
 }
 
@@ -43,10 +43,9 @@
   width: 100%;
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 0.1rem solid rgb(92, 92, 92);
-  background-color: rgba(128, 128, 128, 0.386);
-  /* background-color: rgba(0, 0, 0, 0); */
-  color: white;
+  border: 0.1rem solid lightgray;
+  background-color: rgba(0, 0, 0, 0);
+  color: var(--text-main);
   margin-top: 0.5rem;
 }
 
@@ -56,7 +55,7 @@
 }
 
 #main form label {
-  color: white;
+  color: var(--text-main);
 }
 
 #deliveryOptionsBox {
@@ -67,14 +66,14 @@
 #deliveryOptionsBox div {
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 0.1rem solid rgb(92, 92, 92);
+  border: 0.1rem solid lightgray;
   width: 50%;
   display: flex;
   align-items: center;
 }
 
 #deliveryOptionsBox div label {
-  color: white;
+  color: var(--text-main);
   margin: 0 1rem;
 }
 

@@ -3,11 +3,15 @@ import { useAuth } from "@/context/AuthContext";
 import styles from "@/styles/Navbar/Settings/NavbarSettings.module.css";
 import useClickOutside from "@/hooks/useClickOutside";
 import settingsIcon from "@/assets/images/icons/settings.svg";
+import darkSettingsIcon from "@/assets/images/icons/settings_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
 import logoutIcon from "@/assets/images/icons/logout_black.svg";
-import deleteAccIcon from "@/assets/images/icons/delete_black.svg";
+import logoutIconWhite from "@/assets/images/icons/logout_white.svg";
+import deleteAccIconRed from "@/assets/images/icons/delete_icon_16px_red.svg";
+import { useTheme } from "@/context/ThemeContext";
 
 const NavbarSettings = () => {
   const { user, logout, deleteAccount } = useAuth();
+  const { theme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
 
   const settingsRef = useRef(null);
@@ -34,7 +38,11 @@ const NavbarSettings = () => {
         title="Settings"
         onClick={handleToggle}
       >
-        <img className={styles.settingsIcon} src={settingsIcon} alt="" />
+        <img
+          className={styles.settingsIcon}
+          src={theme === "light" ? darkSettingsIcon : settingsIcon}
+          alt=""
+        />
       </div>
       {isOpen && user && (
         <div className={styles.settingsDropdown}>
@@ -45,7 +53,7 @@ const NavbarSettings = () => {
                 <button className={styles.flexContainer} onClick={logout}>
                   <img
                     className={styles.logoutIcon}
-                    src={logoutIcon}
+                    src={theme === "light" ? logoutIcon : logoutIconWhite}
                     alt=""
                     aria-hidden="true"
                   />
@@ -63,7 +71,7 @@ const NavbarSettings = () => {
                 >
                   <img
                     className={styles.deleteAccIcon}
-                    src={deleteAccIcon}
+                    src={deleteAccIconRed}
                     alt=""
                     aria-hidden="true"
                   />

@@ -1,10 +1,10 @@
 #page {
-  background-color: black;
+  background-color: var(--bg-main);
 }
 
 #page h2 {
   margin: 1rem;
-  color: white;
+  color: var(--text-main);
   padding: 1rem;
   font-family: "urbanist", sans-serif;
 }

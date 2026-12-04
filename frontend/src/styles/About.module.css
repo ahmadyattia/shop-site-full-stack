@@ -1,5 +1,5 @@
 .main {
-  color: white;
+  color: var(--text-main);
   max-width: 70rem;
   margin: 2rem;
   font-family: var(--primary-font);
@@ -23,8 +23,7 @@
 
 .title {
   font-size: 1.5rem;
-  font-weight: 600;
-  color: blue;
+  font-weight: 800;
   margin-bottom: 1rem;
   margin-top: 4rem;
 }

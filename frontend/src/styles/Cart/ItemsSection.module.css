@@ -9,8 +9,8 @@
   padding: 0.5rem 1.5rem 0 1.5rem;
   width: 100%;
   height: fit-content;
-  background-color: black;
-  border: 0.1rem solid rgb(92, 92, 92);
+  background-color: var(--bg-main);
+  border: 0.1rem solid lightgray;
   border-radius: 1rem;
   font-family: "urbanist", sans-serif;
 }
@@ -21,9 +21,9 @@
 }
 
 #cartHeader {
-  color: white;
+  color: var(--bg-main);
   margin: 0.5rem;
-  background-color: rgb(92, 92, 92);
+  background-color: var(--text-main);
   /* width: 4rem; */
   padding: 0.5rem;
   border-radius: 0.5rem;
@@ -36,7 +36,7 @@
 
 #cartColumnTitles {
   display: flex;
-  color: white;
+  color: var(--text-main);
   font-weight: bold;
   justify-content: center;
   padding: 0.5rem;
@@ -57,7 +57,7 @@
 }
 
 #emptyCartNotice {
-  color: white;
+  color: var(--text-main);
   text-align: center;
 }
 

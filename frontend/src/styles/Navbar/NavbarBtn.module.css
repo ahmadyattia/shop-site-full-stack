@@ -4,15 +4,16 @@
   gap: 0.2rem;
   width: max-content;
   font-family: var(--primary-font);
-  color: black;
-  background-color: white;
+  color: var(--text-main);
+  background-color: var(--bg-main);
   border-radius: 0.5rem;
   padding: 0.5em 1.5em;
   font-size: var(--fs-nav);
   cursor: pointer;
   text-decoration: none;
+  border: 1px solid lightgray;
 }
 
 .navbarBtn:hover {
-  background-color: lightgray;
+  background-color: color-mix(in srgb, var(--text-main), transparent 80%);
 }

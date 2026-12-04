@@ -68,7 +68,7 @@
   flex-direction: column;
   gap: 1rem;
   font-family: var(--primary-font);
-  color: white;
+  color: var(--text-main);
   border-radius: 1rem;
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -115,7 +115,7 @@
 }
 
 .backLink {
-  color: lightgrey;
+  color: var(--text-main);
   cursor: pointer;
   background-color: rgba(0, 0, 0, 0);
   border: 0;

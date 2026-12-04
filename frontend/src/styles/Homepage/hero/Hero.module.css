@@ -13,9 +13,11 @@
   justify-content: center;
   font-family: inherit;
   height: 100%;
-  background-image: 
-  /* The lighting overlay: dark edges, dim center */
-    radial-gradient(circle, rgba(0, 0, 0, 0.2) 20%, rgba(0, 0, 0, 0.85) 80%),
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--bg-main), transparent 80%) 20%
+    ),
     url("@/assets/images/hero-bg.jpg");
   background-size: cover;
   background-position: left;

@@ -1,5 +1,5 @@
 .profile {
-  color: white;
+  color: var(--text-main);
   font-family: var(--primary-font);
   display: flex;
   align-items: center;
@@ -15,6 +15,7 @@
   height: 9rem;
   font-size: 3rem;
   background-color: blue;
+  color: white;
   border-radius: 50%;
 }
 

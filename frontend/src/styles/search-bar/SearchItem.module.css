@@ -1,6 +1,6 @@
 .searchItem {
   display: block;
-  color: white;
+  color: var(--text-main);
   font-family: var(--primary-font);
   padding: 1.5rem 1rem;
   text-decoration: none;
@@ -10,4 +10,5 @@
 
 .searchItem:hover {
   background-color: blue;
+  color: var(--bg-main);
 }

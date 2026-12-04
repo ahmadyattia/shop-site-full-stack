@@ -2,7 +2,7 @@
   width: 100%;
   min-width: 22rem;
   height: 0;
-  background-color: white;
+  background-color: var(--bg-main);
   border-radius: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -13,16 +13,17 @@
 
 .adjustHeight {
   height: 30rem;
+  border: 1px solid var(--text-main);
 }
 
 #cartHead {
   margin: 1rem 1rem 0 1rem;
-  background-color: black;
+  background-color: var(--text-main);
   padding: 0.2rem;
   border-radius: 0.2rem;
   text-align: center;
   width: 5rem;
-  color: #ffffff;
+  color: var(--bg-main);
   transition: opacity 0.5s;
   font-size: clamp(1rem, 0.5rem + 2vw, 2rem);
   flex-shrink: 0;
@@ -45,6 +46,6 @@
   justify-content: center;
   align-items: center;
   height: auto;
-  color: black;
+  color: var(--text-main);
   flex-grow: 1;
 }

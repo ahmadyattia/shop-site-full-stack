@@ -25,13 +25,13 @@
 
 #title {
   font-size: 1rem;
-  color: white;
+  color: var(--text-main);
   font-weight: bold;
 }
 
 #category {
   font-size: 0.75rem;
-  color: white;
+  color: var(--text-main);
 }
 
 #rank {
@@ -39,7 +39,7 @@
   top: 0;
   left: 2rem;
   transform: translateY(-50%);
-  color: white;
+  color: var(--text-main);
   font-size: 2rem;
   font-weight: 900;
 }

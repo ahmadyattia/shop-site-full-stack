@@ -4,7 +4,7 @@
 
 html {
   font-size: 62.5%;
-  scrollbar-color: white black;
+  scrollbar-color: var(--text-main) var(--bg-main);
 }
 
 @media (max-width: 375px) {
@@ -27,6 +27,18 @@ html {
   --fs-h1: clamp(2rem, 1rem + 2vw, 4rem);
   --fs-nav: clamp(0.875rem, 0.75rem + 0.5vw, 1.125rem);
   --fs-hero: clamp(1.125rem, 1rem + 1vw, 1.5rem); /* Hero Button size */
+
+  /* light mode */
+  --bg-main: #121212;
+  --bg-secondary: rgb(92, 92, 92);
+  --text-main: #f3f4f6;
+}
+
+[data-theme="light"] {
+  /* dark mode */
+  --bg-main: #f3f4f6;
+  --bg-secondary: white;
+  --text-main: #121212;
 }
 
 body {

@@ -5,6 +5,7 @@
 
 .item p {
   margin: 0.5rem;
+  color: var(--text-main);
 }
 
 .image {
@@ -22,7 +23,7 @@
 
 .price {
   margin: 0.1rem;
-  color: black;
+  color: var(--text-main);
 }
 
 .oldPrice {
@@ -44,10 +45,8 @@
   width: 1.5rem;
   cursor: pointer;
   border-radius: 0.5rem;
-}
-
-#quantity button:hover {
-  background-color: dodgerblue;
+  background-color: blue;
+  color: white;
 }
 
 .priceAndQuantity {

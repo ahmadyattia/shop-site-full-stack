@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import "@/styles/breakpoints.css";
+import ThemeProvider from "./context/ThemeContext";
 import CartProvider from "@/context/CartContext";
 import AuthProvider from "@/context/AuthContext";
 import MainLayout from "@/pages/MainLayout";
@@ -22,58 +23,63 @@ import { AxiosInterceptorBridge } from "./hooks/AxiosInterceptorBridge";
 function App() {
   return (
     <>
-      <AuthProvider>
-        <CartProvider>
-          <AxiosInterceptorBridge>
-            <Routes>
-              <Route path="/" element={<MainLayout />}>
-                <Route
-                  index
-                  element={<Navigate to={"/home"} replace />}
-                ></Route>
-                <Route path="home" element={<Home />}></Route>
+      <ThemeProvider>
+        <AuthProvider>
+          <CartProvider>
+            <AxiosInterceptorBridge>
+              <Routes>
+                <Route path="/" element={<MainLayout />}>
+                  <Route
+                    index
+                    element={<Navigate to={"/home"} replace />}
+                  ></Route>
+                  <Route path="home" element={<Home />}></Route>
 
-                <Route path="shop" element={<ShopByCategory />}></Route>
-                <Route path="shop/:category" element={<CategoryPage />}></Route>
-                <Route
-                  path="shop/:category/:slug"
-                  element={<ProductReview />}
-                ></Route>
-                <Route path="login" element={<Login />}></Route>
-                <Route path="signup" element={<SignUp />}></Route>
-                <Route
-                  path="/profile"
-                  element={
-                    <ProtectedRoute>
-                      <Profile />
-                    </ProtectedRoute>
-                  }
-                ></Route>
-                <Route path="/cart" element={<ViewCart />}></Route>
-                <Route
-                  path="cart/checkout"
-                  element={
-                    <ProtectedRoute>
-                      <OrderCheckout />
-                    </ProtectedRoute>
-                  }
-                ></Route>
-                <Route path="cart/success" element={<Success />}></Route>
-                <Route
-                  path="orders"
-                  element={
-                    <ProtectedRoute>
-                      <Orders />
-                    </ProtectedRoute>
-                  }
-                ></Route>
-                <Route path="about" element={<About />}></Route>
-                <Route path="*" element={<NotFound />}></Route>
-              </Route>
-            </Routes>
-          </AxiosInterceptorBridge>
-        </CartProvider>
-      </AuthProvider>
+                  <Route path="shop" element={<ShopByCategory />}></Route>
+                  <Route
+                    path="shop/:category"
+                    element={<CategoryPage />}
+                  ></Route>
+                  <Route
+                    path="shop/:category/:slug"
+                    element={<ProductReview />}
+                  ></Route>
+                  <Route path="login" element={<Login />}></Route>
+                  <Route path="signup" element={<SignUp />}></Route>
+                  <Route
+                    path="/profile"
+                    element={
+                      <ProtectedRoute>
+                        <Profile />
+                      </ProtectedRoute>
+                    }
+                  ></Route>
+                  <Route path="/cart" element={<ViewCart />}></Route>
+                  <Route
+                    path="cart/checkout"
+                    element={
+                      <ProtectedRoute>
+                        <OrderCheckout />
+                      </ProtectedRoute>
+                    }
+                  ></Route>
+                  <Route path="cart/success" element={<Success />}></Route>
+                  <Route
+                    path="orders"
+                    element={
+                      <ProtectedRoute>
+                        <Orders />
+                      </ProtectedRoute>
+                    }
+                  ></Route>
+                  <Route path="about" element={<About />}></Route>
+                  <Route path="*" element={<NotFound />}></Route>
+                </Route>
+              </Routes>
+            </AxiosInterceptorBridge>
+          </CartProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </>
   );
 }

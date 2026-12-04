@@ -3,8 +3,10 @@ import styles from "@/styles/ProductReview.module.css";
 import { useEffect, useState } from "react";
 import AddToCartBtn from "@/components/Cart/AddToCartBtn";
 import backArrowIcon from "@/assets/images/icons/backward_arrow_white_16px.svg";
+import darkBackArrowIcon from "@/assets/images/icons/chevron_backward_20dp_000000_FILL0_wght400_GRAD0_opsz20.svg";
 import { Product } from "@/types/product";
 import { api } from "@/server/api";
+import { useTheme } from "@/context/ThemeContext";
 
 const ProductReview = () => {
   const { category } = useParams();
@@ -14,6 +16,7 @@ const ProductReview = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const { theme } = useTheme();
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
@@ -45,8 +48,10 @@ const ProductReview = () => {
     fetchProduct();
   }, []);
 
-  if (!product || error) return <p style={{ color: "white" }}>{error}</p>;
-  if (loading) return <p style={{ color: "white" }}>Loading product...</p>;
+  if (!product || error)
+    return <p style={{ color: "var(--text-main)" }}>{error}</p>;
+  if (loading)
+    return <p style={{ color: "var(--text-main)" }}>Loading product...</p>;
 
   const mainImage = product.images?.[selectedImageIndex].url || undefined;
   const discount = product.discount_percentage || 0;
@@ -103,7 +108,9 @@ const ProductReview = () => {
                   <div className={styles.backBtnContentFlex}>
                     <img
                       className={styles.arrowIcon}
-                      src={backArrowIcon}
+                      src={
+                        theme === "light" ? darkBackArrowIcon : backArrowIcon
+                      }
                       alt=""
                       aria-hidden="true"
                     />

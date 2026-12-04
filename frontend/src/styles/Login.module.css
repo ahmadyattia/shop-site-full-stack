@@ -23,9 +23,9 @@
   width: 15rem;
   padding: 1rem;
   border-radius: 0.7rem;
-  background-color: rgb(54, 53, 53);
-  border: 0;
-  color: white;
+  background-color: var(--bg-main);
+  border: 1px solid var(--text-main);
+  color: var(--text-main);
   font-size: 1rem;
   font-family: "urbanist", sans-serif;
 }
@@ -37,7 +37,7 @@
 .loginForm label {
   font-size: 1.2rem;
   margin-bottom: 0.3rem;
-  color: rgb(171, 171, 171);
+  color: var(--text-main);
 }
 
 .loginBtn {
@@ -64,7 +64,7 @@
 }
 
 .signupP {
-  color: rgb(171, 171, 171);
+  color: var(--text-main);
 }
 
 .signupP a {

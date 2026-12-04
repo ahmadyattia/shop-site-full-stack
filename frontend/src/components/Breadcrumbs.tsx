@@ -1,8 +1,11 @@
 import { useLocation, Link } from "react-router-dom";
 import styles from "@/styles/Breadcrumbs.module.css";
-import rightBracketIcon from "@/assets/images/icons/right_angle_bracket_white_16px.svg";
+import rightBracketIconWhite from "@/assets/images/icons/right_angle_bracket_white_16px.svg";
+import rightBracketIcon from "@/assets/images/icons/chevron_right_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
+import { useTheme } from "@/context/ThemeContext";
 
 const Breadcrumbs = () => {
+  const { theme } = useTheme();
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter((x) => x);
 
@@ -29,7 +32,12 @@ const Breadcrumbs = () => {
             <li key={index} className={styles.flexContainer}>
               {/* Only show arrow icons starting from the second item */}
               {index > 0 && (
-                <img className={styles.arrowIcon} src={rightBracketIcon} />
+                <img
+                  className={styles.arrowIcon}
+                  src={
+                    theme === "light" ? rightBracketIcon : rightBracketIconWhite
+                  }
+                />
               )}
 
               {isLast ? (

@@ -2,8 +2,12 @@
 
 import styles from "@/styles/layout/Footer.module.css";
 import githubLogo from "@/assets/images/icons/GitHub_Lockup_White.svg";
+import darkGithubLogo from "@/assets/images/icons/GitHub_Lockup_Black_Clearspace.svg";
+import { useTheme } from "@/context/ThemeContext";
 
 const Footer = () => {
+  const { theme } = useTheme();
+
   return (
     <div>
       <div className={styles.main}>
@@ -40,7 +44,7 @@ const Footer = () => {
             href="https://github.com/ahmadyattia/shop-site-full-stack.git"
             target="_blank"
           >
-            <img src={githubLogo} alt="" />
+            <img src={theme === "dark" ? darkGithubLogo : githubLogo} alt="" />
           </a>
         </div>
       </div>

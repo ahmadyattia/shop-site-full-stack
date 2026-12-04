@@ -9,6 +9,6 @@
 
 .statusNotice {
   margin: 2rem;
-  color: white;
+  color: var(--text-main);
   font-family: "urbanist", sans-serif;
 }

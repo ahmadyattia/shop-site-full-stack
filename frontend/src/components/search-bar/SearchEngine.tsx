@@ -12,6 +12,12 @@ const SearchEngine = () => {
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setSearchTerm(e.target.value);
+
+    if (e.target.value) {
+      setIsOpen(true);
+    } else {
+      setIsOpen(false);
+    }
   }
 
   return (
@@ -23,8 +29,6 @@ const SearchEngine = () => {
         aria-label="Search..."
         role="search"
         onChange={handleChange}
-        onFocus={() => setIsOpen(true)}
-        onClick={() => setIsOpen(true)}
         value={searchTerm}
       />
       {isOpen && (

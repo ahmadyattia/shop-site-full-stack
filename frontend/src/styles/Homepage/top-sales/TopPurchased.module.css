@@ -1,5 +1,7 @@
 #main {
   padding: 4rem 0;
+  border-top: 1px solid lightgray;
+  margin: 0 2rem;
 }
 
 #title {
@@ -7,7 +9,7 @@
   text-align: center;
   font-family: var(--primary-font);
   font-size: 1.5rem;
-  color: white;
+  color: var(--text-main);
   padding: 1rem;
   margin: 0 auto 2rem auto;
 }

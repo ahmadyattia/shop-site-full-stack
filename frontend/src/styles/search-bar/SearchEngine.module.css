@@ -7,12 +7,12 @@
 
 #searchInput {
   font-family: var(--primary-font);
-  background-color: rgb(49, 49, 49);
+  background-color: color-mix(in srgb, var(--text-main), transparent 80%);
   padding: 1rem;
   width: 100%;
   border-radius: 0.2rem;
   border: 0;
-  color: white;
+  color: var(--text-main);
 }
 
 #searchInput:focus {
@@ -26,9 +26,10 @@
   width: 100%;
   height: auto;
   max-height: 500px;
-  background-color: rgb(49, 49, 49);
+  background-color: var(--bg-main);
   border-bottom-left-radius: 0.5rem;
   border-bottom-right-radius: 0.5rem;
+  border: 1px solid lightgray;
   z-index: 999;
   overflow: auto;
 }

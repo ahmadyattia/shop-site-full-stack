@@ -83,7 +83,9 @@ const Login = () => {
       </form>
       {message && (
         <p
-          style={{ color: message.includes("Successfully") ? "green" : "red" }}
+          style={{
+            color: message.includes("Successfully") ? "green" : "red",
+          }}
         >
           {message}
         </p>
