@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import SearchItem from "./SearchItem";
 import { api } from "@/server/api";
-import useDebounce from "@/hooks/useDebounce";
 import { Product } from "@/types/product";
 import styles from "@/styles/search-bar/SearchItem.module.css";
 
@@ -16,11 +15,9 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const debouncedSearchTerm = useDebounce(searchTerm);
-
   useEffect(() => {
     async function fetchSearchResults() {
-      if (!debouncedSearchTerm.trim()) {
+      if (!searchTerm.trim()) {
         setSearchResults([]);
         return;
       }
@@ -29,7 +26,7 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
 
       try {
         const response = await api.post("/products/search", {
-          debouncedSearchTerm,
+          searchTerm,
         });
 
         setSearchResults(response.data.products);
@@ -42,25 +39,19 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
     }
 
     fetchSearchResults();
-  }, [debouncedSearchTerm]);
+  }, [searchTerm]);
 
   if (!searchResults) return;
   if (error) return <p className={styles.searchItem}>{error}</p>;
   if (loading) return <p className={styles.searchItem}>Loading results...</p>;
 
-  if (searchResults?.length === 0 && debouncedSearchTerm)
+  if (searchResults?.length === 0 && searchTerm)
     return <p className={styles.searchItem}>Empty products list...</p>;
 
   return (
     <div>
       {searchResults?.map((item) => {
-        return (
-          <SearchItem
-            key={item.id}
-            item={item}
-            debouncedSearchTerm={debouncedSearchTerm}
-          />
-        );
+        return <SearchItem key={item.id} item={item} searchTerm={searchTerm} />;
       })}
     </div>
   );

@@ -161,7 +161,7 @@ export const getProductByCategoryAndId = async (
 };
 
 export const getProductsBySearchTerm = async (req: Request, res: Response) => {
-  const { debouncedSearchTerm } = req.body;
+  const { searchTerm } = req.body;
   const client = await pool.connect();
 
   try {
@@ -191,7 +191,7 @@ export const getProductsBySearchTerm = async (req: Request, res: Response) => {
         WHERE p.title ILIKE $1
         GROUP BY p.id, c.id;
         `,
-      [`%${debouncedSearchTerm}%`],
+      [`%${searchTerm}%`],
     );
 
     const products: Product[] = queryResult.rows;

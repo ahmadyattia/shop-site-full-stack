@@ -6,14 +6,14 @@ import { Product } from "@/types/product";
 
 interface SearchItemProps {
   item: Product;
-  debouncedSearchTerm: string;
+  searchTerm: string;
 }
 
-const SearchItem = ({ item, debouncedSearchTerm }: SearchItemProps) => {
+const SearchItem = ({ item, searchTerm }: SearchItemProps) => {
   // useMemo prevents re-splitting the string unless the item or query changes
   const parts = useMemo(() => {
-    return highlightSearchTerm(item.title, debouncedSearchTerm);
-  }, [item.title, debouncedSearchTerm]);
+    return highlightSearchTerm(item.title, searchTerm);
+  }, [item.title, searchTerm]);
 
   return (
     <Link
@@ -24,7 +24,7 @@ const SearchItem = ({ item, debouncedSearchTerm }: SearchItemProps) => {
       {/* aria-hidden hides the fragmented text blocks from screen readers */}
       <span aria-hidden="true">
         {parts.map((part, index) =>
-          part.toLowerCase() === debouncedSearchTerm.toLowerCase() ? (
+          part.toLowerCase() === searchTerm.toLowerCase() ? (
             <mark key={`${part}-${index}`}>{part}</mark>
           ) : (
             <React.Fragment key={`${part}-${index}`}>{part}</React.Fragment>
