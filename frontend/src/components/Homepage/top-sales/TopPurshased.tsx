@@ -6,6 +6,7 @@ import ProductCardHome from "./ProductCardHome";
 
 const TopPurshased = () => {
   const [products, setProducts] = useState<ProductWithSales[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,13 +21,15 @@ const TopPurshased = () => {
       } catch (error) {
         setError("An error occurred...");
         console.error("An error occurred while fetching top products:", error);
+      } finally {
+        setLoading(false);
       }
     }
 
     fetchTopPurchased();
   }, []);
 
-  if (error) return;
+  if (loading || error) return;
 
   return (
     <div id={styles["main"]}>
