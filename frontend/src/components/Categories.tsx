@@ -46,6 +46,7 @@ const Categories = () => {
                 key={category.slug}
                 slug={category.slug}
                 name={category.name}
+                image={category.image}
               ></CategoryCard>
             );
           })}
