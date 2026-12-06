@@ -44,7 +44,7 @@ const Footer = () => {
             href="https://github.com/ahmadyattia/shop-site-full-stack.git"
             target="_blank"
           >
-            <img src={theme === "dark" ? darkGithubLogo : githubLogo} alt="" />
+            <img src={theme === "light" ? darkGithubLogo : githubLogo} alt="" />
           </a>
         </div>
       </div>
