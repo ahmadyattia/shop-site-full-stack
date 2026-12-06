@@ -1,4 +1,5 @@
 import styles from "@/styles/CategoryProducts.module.css";
+import loadingAndErrorStyles from "@/styles/LoadingAndError.module.css";
 import ProductCard from "./ProductCard";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -60,13 +61,21 @@ const CategoryProducts = ({ category, countSetter }: CategoryProductsProps) => {
   }, [products, pageNumber]);
 
   if (loading)
-    return <h1 className={styles.statusNotice}>Loading products...</h1>;
+    return (
+      <p className={loadingAndErrorStyles.loadingMessage}>
+        Loading products...
+      </p>
+    );
 
   if (!products || error)
-    return <h1 className={styles.statusNotice}>{error}</h1>;
+    return <p className={loadingAndErrorStyles.errorMessage}>{error}</p>;
 
   if (productsOfCurrentPage.length === 0)
-    return <h1 className={styles.statusNotice}>Empty products list...</h1>;
+    return (
+      <h1 className={loadingAndErrorStyles.loadingMessage}>
+        Empty products list...
+      </h1>
+    );
 
   return (
     <section className={styles.grid}>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "@/styles/Categories.module.css";
+import loadingAndErrorStyles from "@/styles/LoadingAndError.module.css";
 import CategoryCard from "./CategoryCard";
 import { Category } from "@/types/category";
 import { api } from "@/server/api";
@@ -32,7 +33,7 @@ const Categories = () => {
   }, []);
 
   if (error) {
-    return <p style={{ color: "white" }}>{error}</p>;
+    return <p className={loadingAndErrorStyles.errorMessage}>{error}</p>;
   }
 
   return (

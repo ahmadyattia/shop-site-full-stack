@@ -1,5 +1,6 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import styles from "@/styles/ProductReview.module.css";
+import loadingAndErrorStyles from "@/styles/LoadingAndError.module.css";
 import { useEffect, useState } from "react";
 import AddToCartBtn from "@/components/Cart/AddToCartBtn";
 import backArrowIcon from "@/assets/images/icons/backward_arrow_white_16px.svg";
@@ -48,10 +49,13 @@ const ProductReview = () => {
     fetchProduct();
   }, []);
 
-  if (!product || error)
-    return <p style={{ color: "var(--text-main)" }}>{error}</p>;
   if (loading)
-    return <p style={{ color: "var(--text-main)" }}>Loading product...</p>;
+    return (
+      <p className={loadingAndErrorStyles.loadingMessage}>Loading product...</p>
+    );
+
+  if (!product || error)
+    return <p className={loadingAndErrorStyles.errorMessage}>{error}</p>;
 
   const mainImage = product.images?.[selectedImageIndex].url || undefined;
   const discount = product.discount_percentage || 0;

@@ -1,0 +1,13 @@
+.loadingMessage {
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: var(--primary-font);
+  margin: 2rem;
+}
+
+.errorMessage {
+  font-weight: 800;
+  color: red;
+  font-family: var(--primary-font);
+  margin: 2rem;
+}
