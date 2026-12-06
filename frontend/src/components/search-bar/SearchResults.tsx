@@ -41,9 +41,9 @@ const SearchResults = ({ searchTerm }: SearchResultsProps) => {
     fetchSearchResults();
   }, [searchTerm]);
 
-  if (!searchResults) return;
-  if (error) return <p className={styles.searchItem}>{error}</p>;
   if (loading) return <p className={styles.searchItem}>Loading results...</p>;
+  if (error) return <p className={styles.searchItem}>{error}</p>;
+  if (!searchResults) return;
 
   if (searchResults?.length === 0 && searchTerm)
     return <p className={styles.searchItem}>Empty products list...</p>;
