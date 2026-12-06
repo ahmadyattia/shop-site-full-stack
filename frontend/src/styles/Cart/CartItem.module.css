@@ -4,7 +4,7 @@
 
 .cartItem {
   display: flex;
-  border: 0.1rem solid lightgray;
+  border: 1px solid var(--bg-secondary);
   padding: 0.5rem;
   color: var(--text-main);
   border-radius: 1rem;

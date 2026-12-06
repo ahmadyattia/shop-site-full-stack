@@ -10,7 +10,7 @@
   width: 100%;
   height: fit-content;
   background-color: var(--bg-main);
-  border: 0.1rem solid lightgray;
+  border: 2px solid var(--bg-secondary);
   border-radius: 1rem;
   font-family: "urbanist", sans-serif;
 }

@@ -30,14 +30,17 @@ html {
 
   /* light mode */
   --bg-main: #121212;
-  --bg-secondary: rgb(92, 92, 92);
+  /* --bg-secondary: rgb(255, 255, 255, 0.2); */
+  --bg-secondary: #333333;
+
   --text-main: #f3f4f6;
 }
 
 [data-theme="light"] {
   /* dark mode */
   --bg-main: #f3f4f6;
-  --bg-secondary: white;
+  /* --bg-secondary: rgb(0, 0, 0, 0.2); */
+  --bg-secondary: #d9d9d9;
   --text-main: #121212;
 }
 

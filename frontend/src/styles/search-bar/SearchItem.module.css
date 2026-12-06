@@ -10,5 +10,5 @@
 
 .searchItem:hover {
   background-color: blue;
-  color: var(--bg-main);
+  color: white;
 }

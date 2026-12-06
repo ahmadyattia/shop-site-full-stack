@@ -7,7 +7,7 @@
   color: var(--text-main);
   margin: 0.5rem;
   padding: 1rem 1.2rem;
-  background-color: color-mix(in srgb, var(--text-main), transparent 80%);
+  background-color: var(--bg-secondary);
   text-decoration: none;
   border-radius: 0.5rem;
 }

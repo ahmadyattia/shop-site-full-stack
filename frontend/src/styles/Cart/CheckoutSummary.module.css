@@ -11,7 +11,7 @@
 
 #checkoutSummary {
   width: 100%;
-  border: 0.1rem solid lightgray;
+  border: 2px solid var(--bg-secondary);
   border-radius: 1rem;
   padding: 1rem;
   font-family: var(--primary-font);
@@ -30,8 +30,8 @@
   width: 100%;
   border-radius: 10rem;
   padding: 1rem;
-  background-color: rgba(0, 0, 0, 0);
-  border: 0.1rem solid lightgray;
+  background-color: var(--bg-main);
+  border: 2px solid var(--bg-secondary);
   font-family: var(--primary-font);
   color: var(--text-main);
   font-size: 1rem;
@@ -51,8 +51,8 @@
   bottom: 0;
   margin-block: auto; /* Centers vertically */
   height: max-content;
-  background-color: rgb(92, 92, 92);
-  color: white;
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
   font-family: var(--primary-font);
   cursor: pointer;
   font-size: 1rem;
@@ -60,12 +60,13 @@
 
 #applyBtn:hover {
   background-color: dodgerblue;
+  color: white;
 }
 
 #checkoutSummary hr {
   margin: 1.5rem 0;
   border: 0;
-  border-top: 0.1rem solid lightgray;
+  border-top: 1px solid var(--bg-secondary);
 }
 
 #subtotalBox {

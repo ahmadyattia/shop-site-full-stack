@@ -1,9 +1,8 @@
 .mainBox {
   width: 100%;
   border-radius: 1rem;
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   color: var(--text-main);
-  border: 1px solid lightgray;
   margin-bottom: 1rem;
   display: flex;
   flex-direction: column;
@@ -21,7 +20,7 @@
 .shippingInfo,
 .date {
   border-radius: 2rem;
-  border: 0.1rem solid lightgray;
+  border: 0.1rem solid var(--text-main);
   width: max-content;
   padding: 0.5rem 1rem;
 }
@@ -38,7 +37,6 @@
 }
 
 .total {
-  border-top: 0.1rem solid lightgray;
   padding-top: 1rem;
   font-size: 1.1rem;
 }

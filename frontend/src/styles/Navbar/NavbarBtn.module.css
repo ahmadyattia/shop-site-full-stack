@@ -11,7 +11,7 @@
   font-size: var(--fs-nav);
   cursor: pointer;
   text-decoration: none;
-  border: 1px solid lightgray;
+  border: 1px solid var(--bg-secondary);
 }
 
 .navbarBtn:hover {

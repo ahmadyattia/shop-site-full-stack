@@ -8,7 +8,7 @@
   font-family: "urbanist", sans-serif;
   background-color: var(--bg-main);
   z-index: 1;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid var(--bg-secondary);
 }
 
 #navbar a {
@@ -16,7 +16,7 @@
 }
 
 #navbar hr {
-  border-top: 1px solid lightgray;
+  border-top: 1px solid var(--text-main);
   border-bottom: 0;
   width: 90%;
 }
@@ -72,12 +72,11 @@
   top: 0;
   left: 0;
   z-index: 1;
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   transform: translateX(0);
   transition: transform 0.5s ease;
   height: 100vh;
   min-width: 70%;
-  border: 1px solid lightgray;
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
 }

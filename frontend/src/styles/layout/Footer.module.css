@@ -1,5 +1,5 @@
 .main {
-  border-top: 1px solid lightgray;
+  border-top: 1px solid var(--bg-secondary);
   background-color: var(--bg-main);
   font-family: var(--primary-font);
   padding: 4rem 2rem;

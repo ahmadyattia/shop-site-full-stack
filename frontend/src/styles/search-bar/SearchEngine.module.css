@@ -7,7 +7,7 @@
 
 #searchInput {
   font-family: var(--primary-font);
-  background-color: color-mix(in srgb, var(--text-main), transparent 80%);
+  background-color: var(--bg-secondary);
   padding: 1rem;
   width: 100%;
   border-radius: 0.2rem;
@@ -27,9 +27,10 @@
   height: auto;
   max-height: 500px;
   background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border-bottom-left-radius: 0.5rem;
   border-bottom-right-radius: 0.5rem;
-  border: 1px solid lightgray;
+  /* border: 1px solid lightgray; */
   z-index: 999;
   overflow: auto;
 }

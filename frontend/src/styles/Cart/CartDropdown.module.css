@@ -3,6 +3,8 @@
   min-width: 22rem;
   height: 0;
   background-color: var(--bg-main);
+  border: 0;
+
   border-radius: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -13,7 +15,7 @@
 
 .adjustHeight {
   height: 30rem;
-  border: 1px solid var(--text-main);
+  border: 1px solid var(--bg-secondary);
 }
 
 #cartHead {
@@ -38,7 +40,7 @@
 
 #cartItems hr {
   width: 90%;
-  border-top: 1px solid lightgray;
+  border-top: 1px solid var(--text-main);
 }
 
 #emptyCartHeader {

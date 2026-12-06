@@ -5,7 +5,7 @@
   text-decoration: none;
   width: 100%;
   background-color: var(--bg-main);
-  border: 1px solid var(--text-main);
+  border: 2px solid var(--bg-secondary);
   padding: 1rem;
   border-radius: 1rem;
   animation: fadeInEffect 1s ease-out forwards;

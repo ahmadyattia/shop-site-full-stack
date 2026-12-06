@@ -1,7 +1,7 @@
 .mainBox {
   display: flex;
   align-items: center;
-  border: 0.1rem solid lightgray;
+  border: 0.1rem solid var(--text-main);
   border-radius: 1rem;
   margin: 1rem 0;
   padding: 0.5rem;
