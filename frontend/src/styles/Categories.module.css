@@ -1,9 +1,15 @@
 #shop-categories {
   max-width: 900px;
-  padding: 2rem;
+  padding: 2rem 0;
   width: calc(100vw - 4rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   margin: auto;
+}
+
+@media (max-width: 500px) {
+  #shop-categories {
+    grid-template-columns: 1fr;
+  }
 }
