@@ -18,8 +18,8 @@
 }
 
 #viewCartBtn {
-  color: blue;
-  background-color: white;
+  color: var(--text-main);
+  background-color: var(--bg-main);
   border: 1px solid blue;
 }
 
