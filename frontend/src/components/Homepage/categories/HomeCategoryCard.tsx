@@ -1,20 +1,18 @@
 import styles from "@/styles/Homepage/categories/HomeCategoryCard.module.css";
-import categoriesImages from "@/data/CategoriesImages";
+// import categoriesImages from "@/data/CategoriesImages";
 import { useNavigate } from "react-router-dom";
+import { Category } from "@/types/category";
 
 interface HomeCategoryCardProps {
-  category: {
-    name: string;
-    slug: string;
-  };
+  category: Category;
 }
 
 const HomeCategoryCard = ({ category }: HomeCategoryCardProps) => {
   const navigate = useNavigate();
 
-  const categoryImg = categoriesImages.find((img) => {
-    return img.category.toLowerCase() === category.name.toLowerCase();
-  })?.imgURL;
+  // const categoryImg = categoriesImages.find((img) => {
+  //   return img.category.toLowerCase() === category.name.toLowerCase();
+  // })?.imgURL;
 
   function handleClick() {
     navigate(`/shop/${category.slug}`);
@@ -22,7 +20,7 @@ const HomeCategoryCard = ({ category }: HomeCategoryCardProps) => {
 
   return (
     <div className={styles.card} onClick={handleClick}>
-      <img className={styles.img} src={categoryImg} alt="" />
+      <img className={styles.img} src={category.image} alt="" />
       <p className={styles.name}>{category.name}</p>
     </div>
   );

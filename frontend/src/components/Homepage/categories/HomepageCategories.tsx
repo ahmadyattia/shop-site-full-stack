@@ -1,12 +1,40 @@
 import styles from "@/styles/Homepage/categories/HomepageCategories.module.css";
-import categories from "@/data/Categories";
 import HomeCategoryCard from "./HomeCategoryCard";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Category } from "@/types/category";
+import { api } from "@/server/api";
 import backArrow from "@/assets/images/icons/arrow_back_white_20px.svg";
 import forwardArrow from "@/assets/images/icons/arrow_forward_white_20px.svg";
 
 const HomepageCategories = () => {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    async function fetchCategories() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await api.get("/categories");
+
+        const categories = response.data.categories;
+        setCategories(categories);
+      } catch (error) {
+        setError("Error loading categories...");
+        console.error("Error fetching categories:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchCategories();
+  }, []);
+
+  if (error) return;
 
   // number of slides according to categories' count
   const slidesCount = Math.ceil(categories.length / 3);
