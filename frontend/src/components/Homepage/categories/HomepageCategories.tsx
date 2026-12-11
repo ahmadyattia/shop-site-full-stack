@@ -5,6 +5,7 @@ import { Category } from "@/types/category";
 import { api } from "@/server/api";
 import backArrow from "@/assets/images/icons/arrow_back_white_20px.svg";
 import forwardArrow from "@/assets/images/icons/arrow_forward_white_20px.svg";
+import HomepageCategoryCardSkeleton from "./HomepageCategoryCardSkeleton";
 
 const HomepageCategories = () => {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -37,7 +38,7 @@ const HomepageCategories = () => {
   if (error) return;
 
   // number of slides according to categories' count
-  const slidesCount = Math.ceil(categories.length / 3);
+  const slidesCount = categories ? Math.ceil(categories.length / 3) : 0;
 
   const nextSlide = () => {
     // Loop back to start if at the end
@@ -61,11 +62,15 @@ const HomepageCategories = () => {
             id={styles.track}
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
           >
-            {categories.map((category) => {
-              return (
-                <HomeCategoryCard key={category.name} category={category} />
-              );
-            })}
+            {loading ? (
+              <HomepageCategoryCardSkeleton />
+            ) : (
+              categories.map((category) => {
+                return (
+                  <HomeCategoryCard key={category.name} category={category} />
+                );
+              })
+            )}
           </div>
         </div>
         <button id={styles.forwardBtn} onClick={nextSlide}>
