@@ -61,121 +61,143 @@ const Navbar = () => {
     <nav>
       <div id={styles.navbar}>
         {isMobile && (
-          <div
-            ref={mobileMenuRef}
-            className={styles.mainNavMenuMobile}
-            onClick={handleMenuClick}
-          >
+          <div className={styles.leftSideMobile}>
             <div
-              className={
-                isActive ? styles.mainNavLstOpened : styles.mainNavLstClosed
-              }
+              ref={mobileMenuRef}
+              className={styles.mainNavMenuMobile}
+              onClick={handleMenuClick}
             >
-              <div className={styles.closeMenuIconBox}>
-                {user && <ProfileLink />}
-                <img
-                  className={styles.closeMenuIcon}
-                  src={theme === "light" ? darkCloseMenuIcon : closeMenuIcon}
-                  onClick={handleMenuClick}
-                  alt="menu_close_icon"
-                ></img>
-              </div>
-              <Link to="/home">
-                <div className={styles.mainNavLnkBoxMobile}>
-                  <div className={styles.iconAndNameMenu}>
-                    <img src={theme === "light" ? homeIcon : homeIconWhite} />
-                    <p>Home</p>
-                  </div>
-                  <img src={theme === "light" ? rightArrow : rightArrowWhite} />
-                </div>
-              </Link>
-              <Link to="/shop">
-                <div className={styles.mainNavLnkBoxMobile}>
-                  <div className={styles.iconAndNameMenu}>
-                    <img src={theme === "light" ? shopIcon : shopIconWhite} />
-                    <p>Shop</p>
-                  </div>
-                  <img src={theme === "light" ? rightArrow : rightArrowWhite} />
-                </div>
-              </Link>
-              {user && (
-                <Link to="/orders">
-                  <div className={styles.mainNavLnkBoxMobile}>
-                    <div className={styles.iconAndNameMenu}>
-                      <img
-                        src={theme === "light" ? orderIcon : orderIconWhite}
-                      />
-                      <p>My Orders</p>
-                    </div>
-                    <img
-                      src={theme === "light" ? rightArrow : rightArrowWhite}
-                    />
-                  </div>
-                </Link>
-              )}
-              <Link to="/about">
-                <div className={styles.mainNavLnkBoxMobile}>
-                  <div className={styles.iconAndNameMenu}>
-                    <img src={theme === "light" ? aboutIcon : aboutIconWhite} />
-                    <p>About</p>
-                  </div>
-                  <img src={theme === "light" ? rightArrow : rightArrowWhite} />
-                </div>
-              </Link>
-              <hr />
-              {!user && (
-                <Link to="login">
-                  <div className={styles.mainNavLnkBoxMobile}>
-                    <div className={styles.iconAndNameMenu}>
-                      <img
-                        src={theme === "light" ? loginIcon : loginIconWhite}
-                      />
-                      <p>Login</p>
-                    </div>
-                    <img
-                      src={theme === "light" ? rightArrow : rightArrowWhite}
-                    />
-                  </div>
-                </Link>
-              )}
-              {user && (
-                <div className={styles.mainNavLnkBoxMobile} onClick={logout}>
-                  <div className={styles.iconAndNameMenu}>
-                    <img
-                      src={theme === "light" ? logoutIcon : logoutIconWhite}
-                    />
-                    <p>Logout</p>
-                  </div>
-                  <img src={theme === "light" ? rightArrow : rightArrowWhite} />
-                </div>
-              )}
-              {user && (
-                <div
-                  className={styles.mainNavLnkBoxMobile}
-                  onClick={deleteAccount}
-                >
-                  <div className={styles.iconAndNameMenu}>
-                    <img src={deleteAccIcon} />
-                    <p>Delete Account</p>
-                  </div>
-                  <img src={theme === "light" ? rightArrow : rightArrowWhite} />
-                </div>
-              )}
-            </div>
-            <div className={styles.OpenMenuIconBox} onClick={handleMenuClick}>
-              <img
-                className={styles.openMenuIcon}
-                src={
-                  theme === "light" ? darkHamburgerMenuIcon : hamburgerMenuIcon
+              <div
+                className={
+                  isActive ? styles.mainNavLstOpened : styles.mainNavLstClosed
                 }
-                alt="menu_icon"
-              />
+              >
+                <div className={styles.closeMenuIconBox}>
+                  {user && <ProfileLink />}
+                  <img
+                    className={styles.closeMenuIcon}
+                    src={theme === "light" ? darkCloseMenuIcon : closeMenuIcon}
+                    onClick={handleMenuClick}
+                    alt="menu_close_icon"
+                  ></img>
+                </div>
+                <Link to="/home">
+                  <div className={styles.mainNavLnkBoxMobile}>
+                    <div className={styles.iconAndNameMenu}>
+                      <img src={theme === "light" ? homeIcon : homeIconWhite} />
+                      <p>Home</p>
+                    </div>
+                    <img
+                      src={theme === "light" ? rightArrow : rightArrowWhite}
+                    />
+                  </div>
+                </Link>
+                <Link to="/shop">
+                  <div className={styles.mainNavLnkBoxMobile}>
+                    <div className={styles.iconAndNameMenu}>
+                      <img src={theme === "light" ? shopIcon : shopIconWhite} />
+                      <p>Shop</p>
+                    </div>
+                    <img
+                      src={theme === "light" ? rightArrow : rightArrowWhite}
+                    />
+                  </div>
+                </Link>
+                {user && (
+                  <Link to="/orders">
+                    <div className={styles.mainNavLnkBoxMobile}>
+                      <div className={styles.iconAndNameMenu}>
+                        <img
+                          src={theme === "light" ? orderIcon : orderIconWhite}
+                        />
+                        <p>My Orders</p>
+                      </div>
+                      <img
+                        src={theme === "light" ? rightArrow : rightArrowWhite}
+                      />
+                    </div>
+                  </Link>
+                )}
+                <Link to="/about">
+                  <div className={styles.mainNavLnkBoxMobile}>
+                    <div className={styles.iconAndNameMenu}>
+                      <img
+                        src={theme === "light" ? aboutIcon : aboutIconWhite}
+                      />
+                      <p>About</p>
+                    </div>
+                    <img
+                      src={theme === "light" ? rightArrow : rightArrowWhite}
+                    />
+                  </div>
+                </Link>
+                <hr />
+                {!user && (
+                  <Link to="login">
+                    <div className={styles.mainNavLnkBoxMobile}>
+                      <div className={styles.iconAndNameMenu}>
+                        <img
+                          src={theme === "light" ? loginIcon : loginIconWhite}
+                        />
+                        <p>Login</p>
+                      </div>
+                      <img
+                        src={theme === "light" ? rightArrow : rightArrowWhite}
+                      />
+                    </div>
+                  </Link>
+                )}
+                {user && (
+                  <div className={styles.mainNavLnkBoxMobile} onClick={logout}>
+                    <div className={styles.iconAndNameMenu}>
+                      <img
+                        src={theme === "light" ? logoutIcon : logoutIconWhite}
+                      />
+                      <p>Logout</p>
+                    </div>
+                    <img
+                      src={theme === "light" ? rightArrow : rightArrowWhite}
+                    />
+                  </div>
+                )}
+                {user && (
+                  <div
+                    className={styles.mainNavLnkBoxMobile}
+                    onClick={deleteAccount}
+                  >
+                    <div className={styles.iconAndNameMenu}>
+                      <img src={deleteAccIcon} />
+                      <p>Delete Account</p>
+                    </div>
+                    <img
+                      src={theme === "light" ? rightArrow : rightArrowWhite}
+                    />
+                  </div>
+                )}
+              </div>
+              <div className={styles.OpenMenuIconBox} onClick={handleMenuClick}>
+                <img
+                  className={styles.openMenuIcon}
+                  src={
+                    theme === "light"
+                      ? darkHamburgerMenuIcon
+                      : hamburgerMenuIcon
+                  }
+                  alt="menu_icon"
+                />
+              </div>
             </div>
+            <Link to={"/home"} id={styles.logoMobile}>
+              <h1>Shop Site</h1>
+            </Link>
           </div>
         )}
-        <Link to={"/home"} id={isMobile ? styles.logoMobile : styles.logo}>
-          <h1>Shop Site</h1>
-        </Link>
+
+        {isDesktop && (
+          <Link to={"/home"} id={styles.logo}>
+            <h1>Shop Site</h1>
+          </Link>
+        )}
 
         <div className={styles.rightContainer}>
           {isDesktop && (

@@ -21,12 +21,17 @@
   width: 90%;
 }
 
+.leftSideMobile {
+  display: flex;
+  align-items: center;
+}
+
 #logo {
   margin: 0 2rem;
 }
 
 #logoMobile {
-  margin: auto;
+  margin: 0 2rem;
 }
 
 #logo h1,
