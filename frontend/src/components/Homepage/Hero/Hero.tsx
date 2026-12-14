@@ -18,7 +18,7 @@ const Hero = () => {
             love from the very first use.
           </p>
           <button className={styles.shopNowBtn} onClick={handleShopNow}>
-            Shop now
+            <span>Shop now</span>
           </button>
         </div>
       </div>

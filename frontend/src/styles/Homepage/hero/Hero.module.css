@@ -55,18 +55,45 @@
 }
 
 .shopNowBtn {
+  position: relative;
   width: max-content;
   max-width: 100%;
-  border: 1px solid white;
+  border: 0;
   padding: 1rem 2.5rem;
   color: white;
-  background-color: black;
+  background-color: transparent;
   font-family: inherit;
   cursor: pointer;
   font-size: var(--fs-hero);
   font-weight: 700;
   text-transform: uppercase;
   border-radius: 0.5rem;
+}
+
+/* Keeps text above both pseudo-elements */
+.shopNowBtn span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Solid inner fill */
+.shopNowBtn::before {
+  content: "";
+  position: absolute;
+  border-radius: 0.5rem;
+  background-color: black;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Gradient border layer */
+.shopNowBtn::after {
+  content: "";
+  position: absolute;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(to right, red, blue);
+  inset: -2px;
+  z-index: 0;
 }
 
 .shopNowBtn:hover {
