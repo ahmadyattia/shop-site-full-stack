@@ -87,16 +87,25 @@
   z-index: 1;
 }
 
+/* custom property for button's gradient transition */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 90deg;
+  inherits: true;
+}
+
 /* Gradient border layer */
 .shopNowBtn::after {
   content: "";
   position: absolute;
   border-radius: 0.5rem;
-  background-image: linear-gradient(to right, red, blue);
+  background-image: linear-gradient(var(--gradient-angle), blue, red, blue);
   inset: -2px;
   z-index: 0;
+  transition: --gradient-angle 0.1s;
 }
 
 .shopNowBtn:hover {
   color: lightgray;
+  --gradient-angle: 225deg;
 }
