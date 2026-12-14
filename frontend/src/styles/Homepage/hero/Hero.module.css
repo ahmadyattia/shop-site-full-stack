@@ -68,6 +68,7 @@
   font-weight: 700;
   text-transform: uppercase;
   border-radius: 0.5rem;
+  z-index: 0;
 }
 
 /* Keeps text above both pseudo-elements */
