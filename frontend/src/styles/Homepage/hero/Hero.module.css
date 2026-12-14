@@ -71,6 +71,10 @@
   z-index: 0;
 }
 
+.shopNowBtn:hover {
+  color: lightgray;
+}
+
 /* Keeps text above both pseudo-elements */
 .shopNowBtn span {
   position: relative;
@@ -90,8 +94,18 @@
 /* custom property for button's gradient transition */
 @property --gradient-angle {
   syntax: "<angle>";
-  initial-value: 90deg;
+  initial-value: 225deg;
   inherits: true;
+}
+
+@keyframes infinite-gradient-rotation {
+  from {
+    --gradient-angle: 0deg;
+  }
+
+  to {
+    --gradient-angle: 360deg;
+  }
 }
 
 /* Gradient border layer */
@@ -102,10 +116,10 @@
   background-image: linear-gradient(var(--gradient-angle), blue, red, blue);
   inset: -2px;
   z-index: 0;
-  transition: --gradient-angle 0.1s;
+  /* transition: --gradient-angle 0.1s; */
+  animation: infinite-gradient-rotation 6s infinite;
 }
 
-.shopNowBtn:hover {
-  color: lightgray;
-  --gradient-angle: 225deg;
+.shopNowBtn:hover::after {
+  animation: none;
 }
