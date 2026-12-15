@@ -35,7 +35,9 @@ async function generateEmbeddings() {
     console.log(
       `2. Loaded ${products.length} products. Initializing AI model (${MODEL_NAME})...`,
     );
-    const extractor = await pipeline("feature-extraction", MODEL_NAME);
+    const extractor = await pipeline("feature-extraction", MODEL_NAME, {
+      device: "cpu",
+    });
 
     console.log("3. Generating vector embeddings...");
     const slimSearchIndex = [];
