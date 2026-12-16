@@ -102,4 +102,10 @@ export function useSemanticSearch() {
       });
     }
   }, [query]);
+
+  const clearSearch = useCallback(() => {
+    setQuery("");
+    setResults([]);
+    latestQueryRef.current = "";
+  }, []);
 }
