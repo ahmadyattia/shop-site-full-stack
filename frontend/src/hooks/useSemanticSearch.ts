@@ -108,4 +108,16 @@ export function useSemanticSearch() {
     setResults([]);
     latestQueryRef.current = "";
   }, []);
+
+  return {
+    query,
+    setQuery,
+    results,
+    isModelReady,
+    isSearching,
+    loadingProgress,
+    error,
+    warmUpModel,
+    clearSearch,
+  };
 }
