@@ -14,3 +14,63 @@ interface WorkerProgress {
   file?: string;
   progress?: number;
 }
+
+export function useSemanticSearch() {
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<SearchProduct[]>([]);
+  const [isModelReady, setIsModelReady] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const workerRef = useRef<Worker | null>(null);
+
+  // Tracks the latest query to discard out-of-order responses from the worker
+  const latestQueryRef = useRef("");
+
+  useEffect(() => {
+    // Vite automatically bundles workers instantiated with new URL(..., import.meta.url)
+    const worker = new Worker(
+      new URL("../workers/search.worker.js", import.meta.url),
+      { type: "module" },
+    );
+
+    workerRef.current = worker;
+
+    worker.addEventListener("message", (event) => {
+      const data = event.data;
+
+      switch (data.type) {
+        case "MODEL_PROGRESS": {
+          const prog = data.progress as WorkerProgress;
+          if (prog.status === "progress" && typeof prog.progress === "number") {
+            setLoadingProgress(prog.progress);
+          }
+          break;
+        }
+        case "READY":
+          setIsModelReady(true);
+          setLoadingProgress(null);
+          break;
+        case "RESULTS":
+          // Only update UI if this response matches what is currently in the input
+          if (data.query === latestQueryRef.current) {
+            setResults(data.results);
+            setIsSearching(false);
+          }
+          break;
+
+        case "ERROR":
+          setError(data.error);
+          setIsSearching(false);
+          setLoadingProgress(null);
+          break;
+      }
+    });
+
+    return () => {
+      worker.terminate();
+      workerRef.current = null;
+    };
+  }, []);
+}
