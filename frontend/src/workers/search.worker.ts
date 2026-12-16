@@ -52,3 +52,17 @@ async function initializeSearchEngine() {
 
   return initPromise;
 }
+
+/**
+ * Calculates how similar two text embeddings are, returning a score from -1 to 1.
+ * Because both embeddings are already normalized (scaled to a length of 1),
+ * this fast multiplication gives the exact same result as full cosine similarity.
+ */
+function dotProduct(vecA: any, vecB: any) {
+  let sum = 0;
+  for (let i = 0; i < vecA.length; i++) {
+    sum += vecA[i] * vecB[i];
+  }
+
+  return sum;
+}
