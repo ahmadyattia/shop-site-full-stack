@@ -73,4 +73,11 @@ export function useSemanticSearch() {
       workerRef.current = null;
     };
   }, []);
+
+  // Pre-warm the Wasm model & fetch products-embedded.json on input focus
+  const warmUpModel = useCallback(() => {
+    if (!isModelReady && workerRef.current) {
+      workerRef.current.postMessage({ type: "INIT" });
+    }
+  }, [isModelReady]);
 }
