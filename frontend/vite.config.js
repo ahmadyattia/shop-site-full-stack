@@ -14,4 +14,11 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  /* This prevents Vite from trying to bundle WebAssembly (WASM) binaries
+   * and internal Web Workers during development, which otherwise breaks file paths and
+   * causes runtime loading errors in the browser.
+   * */
+  optimizeDeps: {
+    exclude: ["@huggingface/transformers"],
+  },
 });
