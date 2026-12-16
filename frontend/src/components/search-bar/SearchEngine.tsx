@@ -1,17 +1,20 @@
 import React, { useState, useRef } from "react";
 import styles from "@/styles/search-bar/SearchEngine.module.css";
-import SearchResults from "./SearchResults";
+import searchItemStyles from "@/styles/search-bar/SearchItem.module.css";
 import useClickOutside from "@/hooks/useClickOutside";
+import { useSemanticSearch } from "@/hooks/useSemanticSearch";
+import SearchItem from "./SearchItem";
 
 const SearchEngine = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const containerRef = useRef<HTMLElement>(null);
+  const { query, setQuery, results, loadingProgress, error, isSearching } =
+    useSemanticSearch();
 
   useClickOutside(setIsOpen, containerRef);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setSearchTerm(e.target.value);
+    setQuery(e.target.value);
 
     if (e.target.value) {
       setIsOpen(true);
@@ -29,11 +32,31 @@ const SearchEngine = () => {
         aria-label="Search..."
         role="search"
         onChange={handleChange}
-        value={searchTerm}
+        value={query}
       />
       {isOpen && (
         <div id={`${styles.searchDropdown}`}>
-          <SearchResults searchTerm={searchTerm} />
+          {loadingProgress && (
+            <p className={searchItemStyles.searchItem}>
+              Loading {Number(loadingProgress.toFixed(2))}%
+            </p>
+          )}
+
+          {error && (
+            <p className={searchItemStyles.searchItem}>
+              Error encountered. Try again later...
+            </p>
+          )}
+
+          {results.map((item) => {
+            return <SearchItem key={item.id} item={item} query={query} />;
+          })}
+
+          {results?.length === 0 && !isSearching && query && (
+            <p className={searchItemStyles.searchItem}>
+              Empty list. Try typing a more relevent search term...
+            </p>
+          )}
         </div>
       )}
     </search>
