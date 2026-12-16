@@ -1,4 +1,5 @@
 import { pipeline, env } from "@huggingface/transformers";
+import { FeatureExtractionPipeline } from "@huggingface/transformers";
 
 // Skip local server model checks so Transformers.js pulls directly from Hugging Face's CDN
 env.allowLocalModels = false;
@@ -6,7 +7,7 @@ env.allowLocalModels = false;
 const MODEL_NAME = "Xenova/all-MiniLM-L6-v2";
 const INDEX_URL = "/products-embedded.json";
 
-let extractor: any = null;
+let extractor: FeatureExtractionPipeline | null = null;
 let productIndex: any = null;
 let initPromise: any = null;
 
@@ -66,3 +67,70 @@ function dotProduct(vecA: any, vecB: any) {
 
   return sum;
 }
+
+self.addEventListener("message", async (event) => {
+  const { type, query, topK = 5, minScore = 0.25 } = event.data; // topK: number of top matching products
+
+  // 1. Pre-warm the model when the user focuses the search input
+  if (type === "INIT") {
+    try {
+      await initializeSearchEngine();
+    } catch (error: any) {
+      self.postMessage({ type: "ERROR", error: error.message });
+    }
+    return;
+  }
+
+  // 2. Run semantic search on user query
+  if (type === "SEARCH") {
+    const trimmedQuery = query?.trim();
+
+    if (!trimmedQuery) {
+      self.postMessage({ type: "RESULTS", query, results: [] });
+      return;
+    }
+
+    try {
+      // Ensure model & JSON are loaded (in case user typed before INIT finished)
+      await initializeSearchEngine();
+      if (!extractor || !productIndex)
+        throw Error("Missing extractor or products index");
+
+      // Convert user query into a 384-dim vector using the exact same settings as the build script
+      const output = await extractor(trimmedQuery, {
+        pooling: "mean",
+        normalize: true,
+      });
+
+      const queryVector = output.data;
+
+      // score every product in memory
+      const scored = [];
+      for (let i = 0; i < productIndex.length; i++) {
+        const product = productIndex[i];
+        const score = dotProduct(queryVector, product.embedding);
+
+        // Filter out weak/unrelated matches
+        if (score >= minScore) {
+          // Omit the raw embedding array when sending results back to the UI thread
+          const { embedding, ...productPreview } = product;
+          scored.push({
+            ...productPreview,
+            score: Number(score.toFixed(3)),
+          });
+        }
+      }
+
+      // Sort highest similarity first and return top K
+      scored.sort((a, b) => b.score - a.score);
+
+      self.postMessage({
+        type: "RESULTS",
+        query,
+        results: scored.slice(0, topK),
+      });
+    } catch (error: any) {
+      self.postMessage({ type: "ERROR", query, error: error.message });
+    }
+  }
+});
