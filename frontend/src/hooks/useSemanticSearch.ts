@@ -80,4 +80,26 @@ export function useSemanticSearch() {
       workerRef.current.postMessage({ type: "INIT" });
     }
   }, [isModelReady]);
+
+  // Send search queries directly to the worker on every change
+  useEffect(() => {
+    latestQueryRef.current = query;
+
+    if (!query.trim()) {
+      setResults([]);
+      setIsSearching(false);
+      return;
+    }
+
+    setIsSearching(true);
+
+    if (workerRef.current) {
+      workerRef.current.postMessage({
+        type: "SEARCH",
+        query,
+        topK: 5,
+        minScore: 0.25,
+      });
+    }
+  }, [query]);
 }
