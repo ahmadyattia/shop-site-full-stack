@@ -40,7 +40,12 @@ const SearchEngine = () => {
 
   useEffect(() => {
     if (!isModelReady) {
-      setInputPlaceholder("Search...");
+      if (!loadingProgress) {
+        setInputPlaceholder("Search...");
+        return;
+      }
+
+      setInputPlaceholder("Loading AI model...");
       return;
     }
 
@@ -51,7 +56,7 @@ const SearchEngine = () => {
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [isModelReady]);
+  }, [isModelReady, loadingProgress]);
 
   return (
     <search id={styles.searchBar} ref={containerRef}>
