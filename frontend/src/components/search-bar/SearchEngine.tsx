@@ -8,8 +8,15 @@ import SearchItem from "./SearchItem";
 const SearchEngine = () => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
-  const { query, setQuery, results, loadingProgress, error, isSearching } =
-    useSemanticSearch();
+  const {
+    query,
+    setQuery,
+    results,
+    loadingProgress,
+    error,
+    isSearching,
+    warmUpModel,
+  } = useSemanticSearch();
 
   useClickOutside(setIsOpen, containerRef);
 
@@ -33,6 +40,7 @@ const SearchEngine = () => {
         role="search"
         onChange={handleChange}
         value={query}
+        onFocus={warmUpModel}
       />
       {isOpen && (
         <div id={`${styles.searchDropdown}`}>
