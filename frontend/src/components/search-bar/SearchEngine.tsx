@@ -4,6 +4,9 @@ import searchItemStyles from "@/styles/search-bar/SearchItem.module.css";
 import useClickOutside from "@/hooks/useClickOutside";
 import { useSemanticSearch } from "@/hooks/useSemanticSearch";
 import SearchItem from "./SearchItem";
+import clearSearchIcon from "@/assets/images/icons/close-icon-white.svg";
+import clearSearchIconDark from "@/assets/images/icons/close_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
+import { useTheme } from "@/context/ThemeContext";
 
 const SearchEngine = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,7 +21,10 @@ const SearchEngine = () => {
     isSearching,
     warmUpModel,
     isModelReady,
+    clearSearch,
   } = useSemanticSearch();
+
+  const { theme } = useTheme();
 
   useClickOutside(setIsOpen, containerRef);
 
@@ -63,6 +69,13 @@ const SearchEngine = () => {
         <span
           className={styles.loadingProgress}
           style={{ width: `${loadingProgress}%` }}
+        />
+      )}
+      {query && (
+        <img
+          src={theme === "light" ? clearSearchIconDark : clearSearchIcon}
+          className={styles.clearSearchIcon}
+          onClick={clearSearch}
         />
       )}
       {isOpen && (
