@@ -91,9 +91,7 @@ const SearchEngine = () => {
           })}
 
           {results?.length === 0 && !isSearching && query && (
-            <p className={searchItemStyles.searchItem}>
-              Empty list. Try typing a more relevent search term...
-            </p>
+            <p className={searchItemStyles.searchItem}>Empty list...</p>
           )}
         </div>
       )}
