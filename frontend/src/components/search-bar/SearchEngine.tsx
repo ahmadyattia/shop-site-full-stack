@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import styles from "@/styles/search-bar/SearchEngine.module.css";
 import searchItemStyles from "@/styles/search-bar/SearchItem.module.css";
 import useClickOutside from "@/hooks/useClickOutside";
@@ -7,6 +7,7 @@ import SearchItem from "./SearchItem";
 
 const SearchEngine = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [inputPlaceholder, setInputPlaceholder] = useState("Search...");
   const containerRef = useRef<HTMLElement>(null);
   const {
     query,
@@ -16,6 +17,7 @@ const SearchEngine = () => {
     error,
     isSearching,
     warmUpModel,
+    isModelReady,
   } = useSemanticSearch();
 
   useClickOutside(setIsOpen, containerRef);
@@ -30,26 +32,41 @@ const SearchEngine = () => {
     }
   }
 
+  useEffect(() => {
+    if (!isModelReady) {
+      setInputPlaceholder("Search...");
+      return;
+    }
+
+    setInputPlaceholder("AI model loaded...");
+
+    const timer = setTimeout(() => {
+      setInputPlaceholder("Search...");
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [isModelReady]);
+
   return (
     <search id={styles.searchBar} ref={containerRef}>
       <input
         id={styles.searchInput}
         type="text"
-        placeholder="Search..."
+        placeholder={inputPlaceholder}
         aria-label="Search..."
         role="search"
         onChange={handleChange}
         value={query}
         onFocus={warmUpModel}
       />
+      {!isModelReady && (
+        <span
+          className={styles.loadingProgress}
+          style={{ width: `${loadingProgress}%` }}
+        />
+      )}
       {isOpen && (
         <div id={`${styles.searchDropdown}`}>
-          {loadingProgress && (
-            <p className={searchItemStyles.searchItem}>
-              Loading {Number(loadingProgress.toFixed(2))}%
-            </p>
-          )}
-
           {error && (
             <p className={searchItemStyles.searchItem}>
               Error encountered. Try again later...
