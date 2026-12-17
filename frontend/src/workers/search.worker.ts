@@ -25,6 +25,7 @@ async function initializeSearchEngine() {
           pipeline("feature-extraction", MODEL_NAME, {
             // Optional: uses WebGPU if available and automatically falls back to Wasm CPU
             device: "webgpu",
+            dtype: "q8",
             progress_callback: (progress) => {
               self.postMessage({
                 type: "MODEL_PROGRESS",
