@@ -90,9 +90,13 @@ const SearchEngine = () => {
             return <SearchItem key={item.id} item={item} query={query} />;
           })}
 
-          {results?.length === 0 && !isSearching && query && (
-            <p className={searchItemStyles.searchItem}>Empty list...</p>
-          )}
+          {results?.length === 0 &&
+            !isSearching &&
+            query &&
+            !error &&
+            !loadingProgress && (
+              <p className={searchItemStyles.searchItem}>Empty list...</p>
+            )}
         </div>
       )}
     </search>
