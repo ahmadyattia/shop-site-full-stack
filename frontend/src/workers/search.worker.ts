@@ -9,7 +9,39 @@ const INDEX_URL = "/products-embedded.json";
 
 let extractor: FeatureExtractionPipeline | null = null;
 let productIndex: any = null;
+
 let initPromise: any = null;
+
+let indexPromise: any = null;
+let modelPromise: any = null;
+
+/**
+ * 1. Fast Path: Loads ONLY the lightweight JSON catalog (~100ms).
+ * Enables instant keyword search while the heavier Wasm model downloads.
+ */
+async function loadProductIndex() {
+  if (productIndex) return productIndex;
+
+  if (!indexPromise) {
+    indexPromise = fetch(INDEX_URL)
+      .then((res) => {
+        if (!res.ok)
+          throw new Error(`Failed to fetch search index ${res.status}`);
+
+        return res.json();
+      })
+      .then((data) => {
+        productIndex = data;
+        return data;
+      })
+      .catch((error) => {
+        indexPromise = null;
+        throw error;
+      });
+  }
+
+  return indexPromise;
+}
 
 /**
  * Loads both the Wasm model and the pre-computed JSON index in parallel.
