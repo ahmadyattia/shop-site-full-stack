@@ -40,6 +40,7 @@
 }
 
 .headline {
+  box-sizing: content-box;
   color: white;
   font-weight: 600;
   font-size: 3.5rem;
@@ -51,7 +52,7 @@
   text-overflow: clip;
   border-right: 2px solid currentColor; /* Creates the blinking cursor */
   animation:
-    typing 2s steps(18, end) forwards,
+    typing 2s steps(17, end) forwards,
     blink 0.75s step-end 4 forwards;
 }
 
@@ -60,7 +61,7 @@
     width: 0;
   }
   to {
-    width: 18ch;
+    width: 17ch;
   }
 }
 
