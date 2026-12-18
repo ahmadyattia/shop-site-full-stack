@@ -44,6 +44,34 @@ async function loadProductIndex() {
 }
 
 /**
+ * 2. AI Path: Downloads & initializes the quantized Wasm model in parallel.
+ */
+async function loadAIModel() {
+  if (extractor) return extractor;
+
+  if (!modelPromise) {
+    modelPromise = pipeline("feature-extraction", MODEL_NAME, {
+      dtype: "q8", // Smaller quantized footprint for faster mobile downloads
+      device: "webgpu",
+      progress_callback: (progress) => {
+        self.postMessage({ type: "MODEL_PROGRESS", progress });
+      },
+    })
+      .then((loadedExtractor) => {
+        extractor = loadedExtractor;
+        self.postMessage({ type: "READY" });
+        return loadedExtractor;
+      })
+      .catch((error) => {
+        modelPromise = null;
+        throw error;
+      });
+  }
+
+  return modelPromise;
+}
+
+/**
  * Loads both the Wasm model and the pre-computed JSON index in parallel.
  * Uses a singleton promise so multiple rapid calls don't trigger duplicate downloads.
  */
