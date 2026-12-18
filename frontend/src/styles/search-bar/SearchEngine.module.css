@@ -8,7 +8,7 @@
 #searchInput {
   font-family: var(--primary-font);
   background-color: var(--bg-secondary);
-  padding: 1rem;
+  padding: 1rem 15% 1rem 1rem;
   width: 100%;
   border-radius: 0.2rem;
   border: 0;
