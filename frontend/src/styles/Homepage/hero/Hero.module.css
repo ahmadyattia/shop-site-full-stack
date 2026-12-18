@@ -36,7 +36,7 @@
   align-items: center;
   gap: 1.5rem;
   height: 100%;
-  max-width: 50%;
+  max-width: 100%;
 }
 
 .headline {
@@ -45,6 +45,33 @@
   font-size: 3.5rem;
   margin: 0;
   text-align: center;
+  width: 0;
+  overflow: hidden; /* Hides the unrevealed text */
+  white-space: nowrap;
+  text-overflow: clip;
+  border-right: 2px solid currentColor; /* Creates the blinking cursor */
+  animation:
+    typing 2s steps(18, end) forwards,
+    blink 0.75s step-end 4 forwards;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 18ch;
+  }
+}
+
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: currentColor;
+  }
 }
 
 .text {
@@ -52,6 +79,7 @@
   font-size: 1.25rem;
   margin: 0;
   text-align: center;
+  max-width: 60%;
 }
 
 .shopNowBtn {
