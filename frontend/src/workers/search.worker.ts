@@ -84,30 +84,24 @@ async function loadAIModel() {
 /**
  * Computes a normalized keyword match score (0 to 1) across title and category.
  */
-function getKeywordScore(product: EmbeddedProduct, queryTokens: any) {
+/**
+ * Scores character/substring matches from 0 to 1:
+ * - Starts with query ("j" -> "Jacket"): 1.0
+ * - Word starts with query ("j" -> "Blue Jacket"): 0.85
+ * - Contains character anywhere ("j" -> "Pajamas"): 0.55
+ */
+function getKeywordScore(product: EmbeddedProduct, trimmedQuery: string) {
+  const queryLower = trimmedQuery.toLowerCase();
   const titleLower = product.title.toLowerCase();
   const categoryLower = (product.category || "").toLowerCase();
 
-  let matchedTokens = 0;
-  let titlePrefixBoost = 0;
+  // 1. Check full substring / single-character match first
+  if (titleLower.startsWith(queryLower)) return 1.0;
+  if (titleLower.includes(` ${queryLower}`)) return 0.85;
+  if (titleLower.includes(queryLower)) return 0.6;
+  if (categoryLower.includes(queryLower)) return 0.45;
 
-  for (const token in queryTokens) {
-    if (titleLower.includes(token)) {
-      matchedTokens += 1;
-
-      // Extra boost if a word in the title starts with the typed token (great for autocomplete)
-      if (titleLower.startsWith(token) || titleLower.includes(` ${token}`)) {
-        titlePrefixBoost += 0.15;
-      }
-    } else if (categoryLower.includes(token)) {
-      matchedTokens += 0.6;
-    }
-  }
-
-  if (matchedTokens === 0) return 0;
-
-  const baseRatio = matchedTokens / queryTokens.length;
-  return Math.min(1, baseRatio + titlePrefixBoost);
+  return 0;
 }
 
 /**
@@ -123,7 +117,7 @@ function runKeywordSearch(
 
   for (let i = 0; i < products.length; i++) {
     const product = products[i];
-    const kwScore = getKeywordScore(product, queryTokens);
+    const kwScore = getKeywordScore(product, trimmedQuery);
 
     if (kwScore > 0) {
       const { embedding, ...productPreview } = product;
@@ -163,7 +157,7 @@ async function runHybridSearch(
   for (let i = 0; i < products.length; i++) {
     const product = products[i];
     const semanticScore = dotProduct(queryVector, product.embedding);
-    const keywordScore = getKeywordScore(product, queryTokens);
+    const keywordScore = getKeywordScore(product, trimmedQuery);
 
     // Hybrid weighting: 75% semantic meaning + 25% exact keyword boost
     // Ensures exact brand/title matches jump to #1 while conceptual matches still surface
@@ -251,17 +245,17 @@ function dotProduct(vecA: any, vecB: any) {
 self.addEventListener("message", async (event) => {
   const { type, query, topK = 5, minScore = 0.25 } = event.data; // topK: number of top matching products
 
-  // 1. Pre-warm the model when the user focuses the search input
+  // 1. Pre-warm both the JSON index and Wasm AI model
   if (type === "INIT") {
     try {
-      await initializeSearchEngine();
+      await Promise.all([loadProductIndex(), loadAIModel()]);
     } catch (error: any) {
       self.postMessage({ type: "ERROR", error: error.message });
     }
     return;
   }
 
-  // 2. Run semantic search on user query
+  // 2. Handle search request
   if (type === "SEARCH") {
     const trimmedQuery = query?.trim();
 
@@ -272,43 +266,94 @@ self.addEventListener("message", async (event) => {
 
     try {
       // Ensure model & JSON are loaded (in case user typed before INIT finished)
-      await initializeSearchEngine();
-      if (!extractor || !productIndex)
-        throw Error("Missing extractor or products index");
+      // await initializeSearchEngine();
 
-      // Convert user query into a 384-dim vector using the exact same settings as the build script
-      const output = await extractor(trimmedQuery, {
-        pooling: "mean",
-        normalize: true,
-      });
+      // Ensure the lightweight JSON index is ready first (~100ms)
+      const products = await loadProductIndex();
 
-      const queryVector = output.data;
+      // If Wasm AI is NOT ready yet, return instant keyword results immediately
+      // and kick off the model download in the background
+      if (!extractor) {
+        const instantResults = runKeywordSearch(products, trimmedQuery, topK);
 
-      // score every product in memory
-      const scored = [];
-      for (let i = 0; i < productIndex.length; i++) {
-        const product = productIndex[i];
-        const score = dotProduct(queryVector, product.embedding);
+        self.postMessage({
+          type: "RESULTS",
+          query,
+          results: instantResults,
+          isFallback: true,
+        });
 
-        // Filter out weak/unrelated matches
-        if (score >= minScore) {
-          // Omit the raw embedding array when sending results back to the UI thread
-          const { embedding, ...productPreview } = product;
-          scored.push({
-            ...productPreview,
-            score: Number(score.toFixed(3)),
-          });
-        }
+        // Wait for Wasm model to finish loading, then upgrade the results automatically!
+        await loadAIModel();
+
+        const upgradedResults = await runHybridSearch(
+          products,
+          trimmedQuery,
+          topK,
+          minScore,
+        );
+
+        self.postMessage({
+          type: "RESULTS",
+          query,
+          results: upgradedResults,
+          isFallback: false,
+        });
+
+        return;
       }
 
-      // Sort highest similarity first and return top K
-      scored.sort((a, b) => b.score - a.score);
+      // If Wasm AI IS already warm, run full hybrid search right away
+      const hybridResults = await runHybridSearch(
+        products,
+        trimmedQuery,
+        topK,
+        minScore,
+      );
 
       self.postMessage({
         type: "RESULTS",
         query,
-        results: scored.slice(0, topK),
+        results: hybridResults,
+        isFallback: false,
       });
+
+      // if (!extractor || !productIndex)
+      //   throw Error("Missing extractor or products index");
+
+      // Convert user query into a 384-dim vector using the exact same settings as the build script
+      // const output = await extractor(trimmedQuery, {
+      //   pooling: "mean",
+      //   normalize: true,
+      // });
+
+      // const queryVector = output.data;
+
+      // score every product in memory
+      // const scored = [];
+      // for (let i = 0; i < productIndex.length; i++) {
+      //   const product = productIndex[i];
+      //   const score = dotProduct(queryVector, product.embedding);
+
+      //   // Filter out weak/unrelated matches
+      //   if (score >= minScore) {
+      //     // Omit the raw embedding array when sending results back to the UI thread
+      //     const { embedding, ...productPreview } = product;
+      //     scored.push({
+      //       ...productPreview,
+      //       score: Number(score.toFixed(3)),
+      //     });
+      //   }
+      // }
+
+      // Sort highest similarity first and return top K
+      // scored.sort((a, b) => b.score - a.score);
+
+      // self.postMessage({
+      //   type: "RESULTS",
+      //   query,
+      //   results: scored.slice(0, topK),
+      // });
     } catch (error: any) {
       self.postMessage({ type: "ERROR", query, error: error.message });
     }
