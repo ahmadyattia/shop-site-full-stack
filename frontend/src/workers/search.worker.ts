@@ -140,6 +140,57 @@ function runKeywordSearch(
 }
 
 /**
+ * Full Hybrid Search: Combines semantic cosine similarity + keyword boost.
+ */
+async function runHybridSearch(
+  products: any[],
+  trimmedQuery: string,
+  topK: number,
+  minScore: number,
+) {
+  const queryTokens = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
+  if (!extractor) return;
+
+  const output = await extractor(trimmedQuery, {
+    pooling: "mean",
+    normalize: true,
+  });
+  const queryVector = output.data;
+
+  const scored = [];
+
+  for (let i = 0; i < products.length; i++) {
+    const product = products[i];
+    const semanticScore = dotProduct(queryVector, product.embedding);
+    const keywordScore = getKeywordScore(product, queryTokens);
+
+    // Hybrid weighting: 75% semantic meaning + 25% exact keyword boost
+    // Ensures exact brand/title matches jump to #1 while conceptual matches still surface
+    const hybridScore = semanticScore * 0.75 + keywordScore * 0.25;
+
+    // Keep item if either its semantic similarity is strong OR it directly matches keywords
+    if (semanticScore >= minScore || keywordScore >= 0.5) {
+      const { embedding, ...productPreview } = product;
+
+      scored.push({
+        ...productPreview,
+        score: Number(Math.min(1, hybridScore).toFixed(3)),
+        matchType:
+          keywordScore > 0 && semanticScore >= minScore
+            ? "hybrid"
+            : keywordScore > 0
+              ? "keyword"
+              : "semantic",
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, topK);
+}
+
+/**
  * Loads both the Wasm model and the pre-computed JSON index in parallel.
  * Uses a singleton promise so multiple rapid calls don't trigger duplicate downloads.
  */
