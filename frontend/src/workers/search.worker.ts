@@ -2,6 +2,15 @@ import { SearchProduct } from "@/hooks/useSemanticSearch";
 import { pipeline, env } from "@huggingface/transformers";
 import { FeatureExtractionPipeline } from "@huggingface/transformers";
 
+interface EmbeddedProduct {
+  id: string;
+  title: string;
+  description: string;
+  slug: string;
+  category: string;
+  embedding: number[];
+}
+
 // Skip local server model checks so Transformers.js pulls directly from Hugging Face's CDN
 env.allowLocalModels = false;
 
@@ -75,7 +84,7 @@ async function loadAIModel() {
 /**
  * Computes a normalized keyword match score (0 to 1) across title and category.
  */
-function getKeywordSearch(product: SearchProduct, queryTokens: any) {
+function getKeywordScore(product: EmbeddedProduct, queryTokens: any) {
   const titleLower = product.title.toLowerCase();
   const categoryLower = (product.category || "").toLowerCase();
 
@@ -99,6 +108,35 @@ function getKeywordSearch(product: SearchProduct, queryTokens: any) {
 
   const baseRatio = matchedTokens / queryTokens.length;
   return Math.min(1, baseRatio + titlePrefixBoost);
+}
+
+/**
+ * Fast keyword-only search used immediately while Wasm is still warming up.
+ */
+function runKeywordSearch(
+  products: EmbeddedProduct[],
+  trimmedQuery: string,
+  topK: number,
+) {
+  const queryTokens = trimmedQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = [];
+
+  for (let i = 0; i < products.length; i++) {
+    const product = products[i];
+    const kwScore = getKeywordScore(product, queryTokens);
+
+    if (kwScore > 0) {
+      const { embedding, ...productPreview } = product;
+      scored.push({
+        ...productPreview,
+        score: Number(kwScore.toFixed(3)),
+        matchType: "keyword",
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, topK);
 }
 
 /**
