@@ -1,4 +1,3 @@
-import { SearchProduct } from "@/hooks/useSemanticSearch";
 import { pipeline, env } from "@huggingface/transformers";
 import { FeatureExtractionPipeline } from "@huggingface/transformers";
 
@@ -185,50 +184,6 @@ async function runHybridSearch(
 }
 
 /**
- * Loads both the Wasm model and the pre-computed JSON index in parallel.
- * Uses a singleton promise so multiple rapid calls don't trigger duplicate downloads.
- */
-async function initializeSearchEngine() {
-  if (extractor && productIndex) return;
-
-  if (!initPromise) {
-    initPromise = (async () => {
-      try {
-        const [loadedExtractor, loadedProducts] = await Promise.all([
-          pipeline("feature-extraction", MODEL_NAME, {
-            // Optional: uses WebGPU if available and automatically falls back to Wasm CPU
-            device: "webgpu",
-            dtype: "q8",
-            progress_callback: (progress) => {
-              self.postMessage({
-                type: "MODEL_PROGRESS",
-                progress,
-              });
-            },
-          }),
-          fetch(INDEX_URL).then((res) => {
-            if (!res.ok)
-              throw new Error(`Failed to fetch search index ${res.status}`);
-
-            return res.json();
-          }),
-        ]);
-
-        extractor = loadedExtractor;
-        productIndex = loadedProducts;
-
-        self.postMessage({ type: "READY" });
-      } catch (error) {
-        initPromise = null; // Allow retry on failure
-        throw error;
-      }
-    })();
-  }
-
-  return initPromise;
-}
-
-/**
  * Calculates how similar two text embeddings are, returning a score from -1 to 1.
  * Because both embeddings are already normalized (scaled to a length of 1),
  * this fast multiplication gives the exact same result as full cosine similarity.
@@ -265,9 +220,6 @@ self.addEventListener("message", async (event) => {
     }
 
     try {
-      // Ensure model & JSON are loaded (in case user typed before INIT finished)
-      // await initializeSearchEngine();
-
       // Ensure the lightweight JSON index is ready first (~100ms)
       const products = await loadProductIndex();
 
@@ -317,43 +269,6 @@ self.addEventListener("message", async (event) => {
         results: hybridResults,
         isFallback: false,
       });
-
-      // if (!extractor || !productIndex)
-      //   throw Error("Missing extractor or products index");
-
-      // Convert user query into a 384-dim vector using the exact same settings as the build script
-      // const output = await extractor(trimmedQuery, {
-      //   pooling: "mean",
-      //   normalize: true,
-      // });
-
-      // const queryVector = output.data;
-
-      // score every product in memory
-      // const scored = [];
-      // for (let i = 0; i < productIndex.length; i++) {
-      //   const product = productIndex[i];
-      //   const score = dotProduct(queryVector, product.embedding);
-
-      //   // Filter out weak/unrelated matches
-      //   if (score >= minScore) {
-      //     // Omit the raw embedding array when sending results back to the UI thread
-      //     const { embedding, ...productPreview } = product;
-      //     scored.push({
-      //       ...productPreview,
-      //       score: Number(score.toFixed(3)),
-      //     });
-      //   }
-      // }
-
-      // Sort highest similarity first and return top K
-      // scored.sort((a, b) => b.score - a.score);
-
-      // self.postMessage({
-      //   type: "RESULTS",
-      //   query,
-      //   results: scored.slice(0, topK),
-      // });
     } catch (error: any) {
       self.postMessage({ type: "ERROR", query, error: error.message });
     }
