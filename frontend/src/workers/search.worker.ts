@@ -1,3 +1,4 @@
+import { SearchProduct } from "@/hooks/useSemanticSearch";
 import { pipeline, env } from "@huggingface/transformers";
 import { FeatureExtractionPipeline } from "@huggingface/transformers";
 
@@ -69,6 +70,35 @@ async function loadAIModel() {
   }
 
   return modelPromise;
+}
+
+/**
+ * Computes a normalized keyword match score (0 to 1) across title and category.
+ */
+function getKeywordSearch(product: SearchProduct, queryTokens: any) {
+  const titleLower = product.title.toLowerCase();
+  const categoryLower = (product.category || "").toLowerCase();
+
+  let matchedTokens = 0;
+  let titlePrefixBoost = 0;
+
+  for (const token in queryTokens) {
+    if (titleLower.includes(token)) {
+      matchedTokens += 1;
+
+      // Extra boost if a word in the title starts with the typed token (great for autocomplete)
+      if (titleLower.startsWith(token) || titleLower.includes(` ${token}`)) {
+        titlePrefixBoost += 0.15;
+      }
+    } else if (categoryLower.includes(token)) {
+      matchedTokens += 0.6;
+    }
+  }
+
+  if (matchedTokens === 0) return 0;
+
+  const baseRatio = matchedTokens / queryTokens.length;
+  return Math.min(1, baseRatio + titlePrefixBoost);
 }
 
 /**
