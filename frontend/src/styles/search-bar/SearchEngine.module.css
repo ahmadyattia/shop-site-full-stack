@@ -48,7 +48,6 @@
   margin-top: 0.1rem;
   width: 100%;
   height: auto;
-  max-height: 500px;
   background-color: var(--bg-main);
   background-color: var(--bg-secondary);
   border-bottom-left-radius: 0.5rem;
