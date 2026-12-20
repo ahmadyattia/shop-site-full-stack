@@ -1,0 +1,15 @@
+#main {
+  padding: 4rem 0;
+  border-top: 1px solid var(--bg-secondary);
+  margin: 0 2rem;
+}
+
+#title {
+  width: fit-content;
+  text-align: center;
+  font-family: var(--primary-font);
+  font-size: 1.5rem;
+  color: var(--text-main);
+  padding: 1rem;
+  margin: 0 auto 2rem auto;
+}
