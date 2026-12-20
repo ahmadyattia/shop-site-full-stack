@@ -7,6 +7,7 @@ export interface SearchProduct {
   slug: string;
   category: string;
   score: number;
+  matchType: "keyword" | "semantic" | "hybrid";
 }
 
 interface WorkerProgress {
