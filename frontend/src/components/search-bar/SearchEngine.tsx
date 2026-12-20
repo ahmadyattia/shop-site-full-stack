@@ -59,7 +59,7 @@ const SearchEngine = () => {
 
     const timer = setTimeout(() => {
       setInputPlaceholder("Search...");
-    }, 5000);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, [isModelReady, loadingProgress]);

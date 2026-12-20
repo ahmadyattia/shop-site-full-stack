@@ -19,8 +19,7 @@
 .matchBadge {
   width: max-content;
   white-space: nowrap;
-
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   border-radius: 5px;
   padding: 0.25rem;
   background-color: green;
