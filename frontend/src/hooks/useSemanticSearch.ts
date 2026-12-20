@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { EmbeddedProduct } from "@/workers/search.worker";
 
 export interface SearchProduct {
   id: string;
@@ -23,6 +24,9 @@ export function useSemanticSearch() {
   const [isSearching, setIsSearching] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [embeddedProducts, setEmbeddedProducts] = useState<
+    EmbeddedProduct[] | null | undefined
+  >(null);
 
   const workerRef = useRef<Worker | null>(null);
 
@@ -42,6 +46,10 @@ export function useSemanticSearch() {
       const data = event.data;
 
       switch (data.type) {
+        case "INIT": {
+          setEmbeddedProducts(data.productIndex);
+          break;
+        }
         case "MODEL_PROGRESS": {
           const prog = data.progress as WorkerProgress;
           if (prog.status === "progress" && typeof prog.progress === "number") {
@@ -75,7 +83,7 @@ export function useSemanticSearch() {
     };
   }, []);
 
-  // Pre-warm the Wasm model & fetch products-embedded.json on input focus
+  // Pre-warm the Wasm model & fetch products-embedded.json
   const warmUpModel = useCallback(() => {
     if (!isModelReady && workerRef.current) {
       workerRef.current.postMessage({ type: "INIT" });
@@ -120,5 +128,6 @@ export function useSemanticSearch() {
     error,
     warmUpModel,
     clearSearch,
+    embeddedProducts,
   };
 }

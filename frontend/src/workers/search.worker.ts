@@ -1,7 +1,7 @@
 import { pipeline, env } from "@huggingface/transformers";
 import { FeatureExtractionPipeline } from "@huggingface/transformers";
 
-interface EmbeddedProduct {
+export interface EmbeddedProduct {
   id: string;
   title: string;
   description: string;
@@ -17,9 +17,7 @@ const MODEL_NAME = "Xenova/all-MiniLM-L6-v2";
 const INDEX_URL = "/products-embedded.json";
 
 let extractor: FeatureExtractionPipeline | null = null;
-let productIndex: any = null;
-
-let initPromise: any = null;
+let productIndex: EmbeddedProduct[] | null | undefined = null;
 
 let indexPromise: any = null;
 let modelPromise: any = null;
@@ -204,6 +202,7 @@ self.addEventListener("message", async (event) => {
   if (type === "INIT") {
     try {
       await Promise.all([loadProductIndex(), loadAIModel()]);
+      self.postMessage({ type: "INIT", productIndex });
     } catch (error: any) {
       self.postMessage({ type: "ERROR", error: error.message });
     }

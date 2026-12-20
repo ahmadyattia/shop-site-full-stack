@@ -23,6 +23,7 @@ const SearchEngine = () => {
     warmUpModel,
     isModelReady,
     clearSearch,
+    embeddedProducts,
   } = useSemanticSearch();
 
   const { theme } = useTheme();
@@ -58,11 +59,13 @@ const SearchEngine = () => {
     setInputPlaceholder("AI model loaded...");
 
     const timer = setTimeout(() => {
-      setInputPlaceholder("Search...");
+      embeddedProducts
+        ? setInputPlaceholder(`Search ${embeddedProducts.length} products...`)
+        : setInputPlaceholder("Search...");
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [isModelReady, loadingProgress]);
+  }, [isModelReady, loadingProgress, embeddedProducts?.length]);
 
   return (
     <search id={styles.searchBar} ref={containerRef}>
