@@ -6,6 +6,8 @@ import { useSemanticSearch } from "@/hooks/useSemanticSearch";
 import SearchItem from "./SearchItem";
 import clearSearchIcon from "@/assets/images/icons/close-icon-white.svg";
 import clearSearchIconDark from "@/assets/images/icons/close_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
+import searchIcon from "@/assets/images/icons/search_20dp_FFFFFF_FILL0_wght400_GRAD0_opsz20.svg";
+import searchIconDark from "@/assets/images/icons/search_20dp_121212_FILL0_wght400_GRAD0_opsz20.svg";
 import { useTheme } from "@/context/ThemeContext";
 
 const SearchEngine = () => {
@@ -80,12 +82,22 @@ const SearchEngine = () => {
           style={{ width: `${loadingProgress}%` }}
         />
       )}
-      {query && (
+      {query ? (
         <img
           src={theme === "light" ? clearSearchIconDark : clearSearchIcon}
-          className={styles.clearSearchIcon}
+          className={styles.searchInputIcon}
           onClick={clearSearch}
+          title="clear search"
         />
+      ) : (
+        // label for bringing input into focus on icon click
+        <label htmlFor={styles.searchInput}>
+          <img
+            src={theme === "light" ? searchIconDark : searchIcon}
+            className={styles.searchInputIcon}
+            title="search"
+          />
+        </label>
       )}
       {isOpen && (
         <div id={`${styles.searchDropdown}`}>

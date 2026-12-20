@@ -31,11 +31,12 @@
   transition: width 2s;
 }
 
-.clearSearchIcon {
+.searchInputIcon {
   position: absolute;
   right: 5%;
   bottom: 50%;
   transform: translateY(50%);
+  cursor: pointer;
 }
 
 #searchDropdown {
