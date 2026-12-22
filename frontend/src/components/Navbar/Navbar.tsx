@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "@/styles/Navbar/Navbar.module.css";
 import NavbarCart from "@/components/Cart/NavbarCart";
@@ -54,8 +54,6 @@ const Navbar = () => {
   function handleThemeToggle() {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }
-
-  console.log(theme);
 
   return (
     <nav>
