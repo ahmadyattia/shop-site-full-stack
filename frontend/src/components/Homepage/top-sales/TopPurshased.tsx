@@ -32,7 +32,7 @@ const TopPurshased = () => {
   if (loading || error) return;
 
   return (
-    <div id={styles["main"]}>
+    <section id={styles["main"]}>
       <h1 id={styles["title"]}>Most Ordered Products</h1>
       <div id={styles["products"]}>
         {products &&
@@ -50,7 +50,7 @@ const TopPurshased = () => {
             );
           })}
       </div>
-    </div>
+    </section>
   );
 };
 

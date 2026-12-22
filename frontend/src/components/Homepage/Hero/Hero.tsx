@@ -9,7 +9,7 @@ const Hero = () => {
   }
 
   return (
-    <div id={styles.hero}>
+    <section id={styles.hero}>
       <div className={styles.heroCard}>
         <div className={styles.body}>
           <h1 className={styles.headline}>Find Your Next Favorite</h1>
@@ -22,7 +22,7 @@ const Hero = () => {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
