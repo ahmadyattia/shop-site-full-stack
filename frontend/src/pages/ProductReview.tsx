@@ -8,6 +8,7 @@ import darkBackArrowIcon from "@/assets/images/icons/chevron_backward_20dp_00000
 import { Product } from "@/types/product";
 import { api } from "@/server/api";
 import { useTheme } from "@/context/ThemeContext";
+import { useRecentlyViewed } from "@/hooks/useRecentlyViewed";
 
 const ProductReview = () => {
   const { category } = useParams();
@@ -17,9 +18,10 @@ const ProductReview = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const { theme } = useTheme();
-
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  const { theme } = useTheme();
+  useRecentlyViewed(product);
 
   // const product = useMemo(() => {
   //   if (!data) return null;
