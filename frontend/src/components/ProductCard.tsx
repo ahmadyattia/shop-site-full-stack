@@ -20,7 +20,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
       : null;
 
   function handleCardClick() {
-    navigate(`${product.slug}?product_id=${product.id}`);
+    navigate(
+      `/shop/${product.category.slug}/${product.slug}?product_id=${product.id}`,
+    );
   }
 
   return (
