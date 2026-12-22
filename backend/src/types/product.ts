@@ -21,3 +21,7 @@ export interface CartProduct extends Product {
 export interface ProductWithSales extends Product {
   total_purchased: number;
 }
+
+export interface RecentlyViewedProduct extends Product {
+  viewed_at: Date;
+}
