@@ -1,6 +1,7 @@
 .mainLayout {
   display: grid;
-  grid-template-rows: max-content 1fr max-content;
-  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
   background-color: var(--bg-main);
 }
