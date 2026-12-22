@@ -51,7 +51,7 @@ const HomepageCategories = () => {
   };
 
   return (
-    <div id={styles.main}>
+    <section id={styles.main}>
       <h1 id={styles.title}>Shop by Category</h1>
       <div id={styles.carousel}>
         <button id={styles.backBtn} onClick={prevSlide}>
@@ -77,7 +77,7 @@ const HomepageCategories = () => {
           <img src={forwardArrow} alt="forward_arrow" />
         </button>
       </div>
-    </div>
+    </section>
   );
 };
 
