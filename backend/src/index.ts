@@ -5,6 +5,7 @@ import authRouter from "./routes/auth.js";
 import cartRouter from "./routes/cart.js";
 import ordersRouter from "./routes/orders.js";
 import usersRouter from "./routes/users.js";
+import recentlyViewedRouter from "./routes/recently-viewed-products.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -43,6 +44,7 @@ app.use("/api/cart", cartRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/recently-viewed", recentlyViewedRouter);
 
 app.listen(PORT, () => {
   console.log(`Server is running happily on port ${PORT}!`);
