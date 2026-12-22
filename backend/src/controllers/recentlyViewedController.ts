@@ -10,8 +10,6 @@ export async function postRecentlyViewed(
   const { productId } = req.body;
   const userId = req.user?.id;
 
-  console.log(productId);
-
   if (!productId || !userId) {
     return res.status(400).json({
       success: false,
