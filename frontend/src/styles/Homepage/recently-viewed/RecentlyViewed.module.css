@@ -13,3 +13,63 @@
   padding: 1rem;
   margin: 0 auto 2rem auto;
 }
+
+.carouselWrapper {
+  position: relative;
+  margin: 0 2rem;
+}
+
+.carouselWrapper.hasOverflowLeft::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to left,
+    transparent,
+    color-mix(in srgb, var(--bg-main) 60%, transparent)
+  );
+}
+
+.carouselWrapper.hasOverflowRight::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--bg-main) 60%, transparent)
+  );
+}
+
+.products {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 18rem;
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.messageBox {
+  width: 100%;
+  min-height: 25vh;
+  background-color: var(--bg-secondary);
+  border-radius: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.messageBox p {
+  color: gray;
+  font-family: var(--primary-font);
+}
