@@ -9,8 +9,8 @@ const Home = () => {
     <div id={styles["homepage"]}>
       <Hero />
       <HomepageCategories />
-      <TopPurshased />
       <RecentlyViewed />
+      <TopPurshased />
     </div>
   );
 };
