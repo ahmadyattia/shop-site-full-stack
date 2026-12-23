@@ -129,7 +129,7 @@ const Navbar = () => {
                     />
                   </div>
                 </Link>
-                <hr />
+                <hr className={styles.navbarHr} />
                 {!user && (
                   <Link to="login">
                     <div className={styles.mainNavLnkBoxMobile}>

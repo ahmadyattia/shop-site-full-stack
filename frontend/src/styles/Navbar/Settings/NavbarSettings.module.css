@@ -26,15 +26,17 @@
   position: absolute;
   right: 0;
   top: 100%;
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border-radius: 1rem;
   width: 14rem;
   z-index: 2;
-  border: 1px solid var(--bg-secondary);
+  border: 1px solid var(--bg-main);
+  overflow: hidden; /* prevent overflow when buttons are hovered */
+  padding-bottom: 0.5rem;
 }
 
 #settingsHead {
-  margin: 1.2rem;
+  margin: 1rem;
   font-size: 1.2rem;
   background-color: var(--text-main);
   padding: 0.2rem;
@@ -51,9 +53,9 @@
 }
 
 .settingsDropdown ul hr {
-  width: 75%;
-  border-top: 0;
-  border-bottom-color: lightgray;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent);
+  margin: 0.5rem 1rem;
 }
 
 .settingsDropdown a {
@@ -65,13 +67,12 @@
   font-size: var(--fs-nav);
   font-family: "urbanist", sans-serif;
   margin: 0;
-  padding: 0.9rem;
+  padding: 1rem;
   border: 0;
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   cursor: pointer;
   width: 100%;
   text-align: left;
-  border-radius: 1rem;
 }
 
 .settingsDropdown ul li button:hover {
@@ -81,7 +82,7 @@
 .liContainer {
   padding: 0;
   border-radius: 1rem;
-  margin: 0.2rem;
+  /* margin: 0.2rem; */
 }
 
 .liContainer:hover {
