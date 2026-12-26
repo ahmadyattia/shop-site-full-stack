@@ -40,11 +40,6 @@ const SearchEngine = () => {
     }
   }
 
-  // warm up AI model on page load
-  useEffect(() => {
-    warmUpModel();
-  }, []);
-
   useEffect(() => {
     if (!isModelReady) {
       if (!loadingProgress) {
@@ -77,6 +72,7 @@ const SearchEngine = () => {
         role="search"
         onChange={handleChange}
         value={query}
+        onFocus={warmUpModel}
       />
       {!isModelReady && (
         <span
