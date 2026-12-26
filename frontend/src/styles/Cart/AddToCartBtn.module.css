@@ -14,6 +14,11 @@
   overflow: hidden;
 }
 
+.addToCartBtn.isTouchScreen,
+.addedToCartBtn.isTouchScreen {
+  max-width: 8rem;
+}
+
 .addToCartBtn {
   background-color: rgb(0, 128, 0);
 }

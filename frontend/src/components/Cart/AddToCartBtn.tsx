@@ -13,6 +13,16 @@ const AddToCartBtn = ({ product }: AddToCartBtnProps) => {
   const [isInCart, setIsInCart] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
+  /* 
+  check touch capability of the user's screen 
+  refresh page between screen type toggling in devtools to see updated state
+  */
+  const [isTouchScreen] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false,
+  );
+
   // if the cart gets updated, update the UI
   useEffect(() => {
     setIsInCart(cart.some((item) => item.id == product.id));
@@ -22,7 +32,7 @@ const AddToCartBtn = ({ product }: AddToCartBtnProps) => {
     <div>
       {isInCart ? (
         <button
-          className={styles.addedToCartBtn}
+          className={`${styles.addedToCartBtn} ${isTouchScreen ? styles.isTouchScreen : ""}`}
           onClick={() => {
             // remove entirely from the cart
             handleRemoveFromCart(product, 0, true);
@@ -30,7 +40,7 @@ const AddToCartBtn = ({ product }: AddToCartBtnProps) => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {isHovered ? (
+          {isHovered || isTouchScreen ? (
             <span className={styles.label}>Remove -</span>
           ) : (
             <span className={styles.label}>-</span>
@@ -39,15 +49,15 @@ const AddToCartBtn = ({ product }: AddToCartBtnProps) => {
         </button>
       ) : (
         <button
-          className={styles.addToCartBtn}
+          className={`${styles.addToCartBtn} ${isTouchScreen ? styles.isTouchScreen : ""}`}
           onClick={() => {
             handleAddToCart(product, 1);
           }}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {isHovered ? (
-            <span className={styles.label}>Add to cart +</span>
+          {isHovered || isTouchScreen ? (
+            <span className={styles.label}>Add +</span>
           ) : (
             <span className={styles.label}>+</span>
           )}
