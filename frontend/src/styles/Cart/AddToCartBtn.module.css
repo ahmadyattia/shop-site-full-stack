@@ -1,27 +1,44 @@
-.addToCartBtn {
+.addToCartBtn,
+.addedToCartBtn {
+  max-width: 5rem; /* allows for transition */
+  display: flex;
+  align-items: center;
   border: none;
-  background-color: blue;
   color: white;
   border-radius: 0.5rem;
   padding: 0.7rem 1rem;
-  font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
   font-family: "urbanist", sans-serif;
+  transition: max-width 1s;
+  overflow: hidden;
+}
+
+.addToCartBtn {
+  background-color: rgb(0, 128, 0);
 }
 
 .addToCartBtn:hover {
-  background-color: rgb(0, 0, 200);
+  background-color: rgba(0, 255, 0, 0.5);
+  max-width: 15rem; /* allows for transition */
 }
 
 .addedToCartBtn {
-  border: none;
-  background-color: rgb(106, 106, 106);
-  color: white;
-  border-radius: 0.5rem;
-  padding: 0.7rem 1rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-  cursor: text;
-  font-family: "urbanist", sans-serif;
+  background-color: rgb(128, 0, 0);
+}
+
+.addedToCartBtn:hover {
+  background-color: rgba(255, 0, 0, 0.5);
+  max-width: 15rem; /* allows for transition */
+}
+
+.label {
+  font-size: 1rem;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.addToCartBtn img,
+.addedToCartBtn img {
+  width: 1.5rem;
 }
