@@ -1,10 +1,11 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 18rem));
   justify-items: center;
-  align-self: center;
+  align-items: stretch; /* equal height */
   gap: 2rem;
-  margin: 1rem 2rem;
+  max-width: 100%;
+  margin: 1rem auto;
 }
 
 .statusNotice {
