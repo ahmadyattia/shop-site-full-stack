@@ -18,11 +18,10 @@
 }
 
 #viewCartBtn {
-  color: var(--text-main);
-  background-color: var(--bg-main);
-  border: 1px solid blue;
+  background-color: blue;
 }
 
 #checkoutBtn {
-  background-color: blue;
+  color: var(--text-main);
+  background-color: var(--bg-main);
 }

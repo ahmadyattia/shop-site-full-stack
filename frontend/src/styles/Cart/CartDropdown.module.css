@@ -2,9 +2,8 @@
   width: 100%;
   min-width: 22rem;
   height: 0;
-  background-color: var(--bg-main);
+  background-color: var(--bg-secondary);
   border: 0;
-
   border-radius: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -15,32 +14,30 @@
 
 .adjustHeight {
   height: 30rem;
-  border: 1px solid var(--bg-secondary);
+  border: 1px solid var(--bg-main);
 }
 
 #cartHead {
-  margin: 1rem 1rem 0 1rem;
+  margin: 1rem;
+  font-size: 1.5rem;
   background-color: var(--text-main);
   padding: 0.2rem;
   border-radius: 0.2rem;
   text-align: center;
-  width: 5rem;
+  width: max-content;
   color: var(--bg-main);
-  transition: opacity 0.5s;
-  font-size: clamp(1rem, 0.5rem + 2vw, 2rem);
-  flex-shrink: 0;
 }
 
 #cartItems {
   overflow: auto;
   flex-grow: 1;
-  scrollbar-color: black white;
   height: max-content;
 }
 
 #cartItems hr {
-  width: 90%;
-  border-top: 1px solid var(--text-main);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-main) 20%, transparent);
+  margin: 0.5rem 1rem;
 }
 
 #emptyCartHeader {
